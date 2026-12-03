@@ -1,52 +1,55 @@
 <!DOCTYPE html>
 <html lang="es">
-<link rel="manifest" href="./manifest.json">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>Carta Psicrométrica— PWA Offline</title>
+  <title>Carta Psicrométrica Interactiva (SI / Inglés)</title>
 
-  <!-- Metadatos PWA y compatibilidad móvil (Android / iOS) -->
-  <meta name="description" content="Carta Psicrométrica Interactiva de alta precisión (ASHRAE Hyland-Wexler) con rangos variables de temperatura y presión, 100% offline." />
-  <meta name="theme-color" content="#0f2942" />
+  <!-- Metadatos PWA y conexión directa para GitHub Pages Offline -->
+  <meta name="description" content="Carta Psicrométrica Interactiva de alta precisión (ASHRAE Hyland-Wexler) en sistema SI e Inglés (IP), con lectura por temperatura-entalpía y soporte 100% offline." />
+  <meta name="theme-color" content="#0b3c5d" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Psicrometría" />
 
-  <!-- Icono SVG embebido en Data URI (sin base64 ni archivos externos) -->
-  <link id="appIconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f2942'/%3E%3Cpath d='M22 98H106M26 92C52 88 78 66 98 28' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 94C58 91 82 76 102 48' fill='none' stroke='%230284c7' stroke-width='4' stroke-linecap='round' opacity='0.8'/%3E%3Cpath d='M68 62V98M68 62H104' fill='none' stroke='%23f87171' stroke-width='3.5' stroke-dasharray='5 4'/%3E%3Ccircle cx='68' cy='62' r='8' fill='%23dc2626' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E" />
-  <link id="appleIconLink" rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230f2942'/%3E%3Cpath d='M22 98H106M26 92C52 88 78 66 98 28' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 94C58 91 82 76 102 48' fill='none' stroke='%230284c7' stroke-width='4' stroke-linecap='round' opacity='0.8'/%3E%3Cpath d='M68 62V98M68 62H104' fill='none' stroke='%23f87171' stroke-width='3.5' stroke-dasharray='5 4'/%3E%3Ccircle cx='68' cy='62' r='8' fill='%23dc2626' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E" />
+  <!-- Manifest externo del repositorio para instalación PWA offline -->
+  <link rel="manifest" href="./manifest.json" />
+
+  <!-- Ícono SVG embebido (sin archivos externos ni base64) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b3c5d'/%3E%3Cpath d='M22 98H106M26 92C52 88 78 66 98 28' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 94C58 91 82 76 102 48' fill='none' stroke='%230284c7' stroke-width='4' stroke-linecap='round' opacity='0.85'/%3E%3Cpath d='M68 62V98M68 62H104' fill='none' stroke='%23f87171' stroke-width='3.5' stroke-dasharray='5 4'/%3E%3Ccircle cx='68' cy='62' r='8' fill='%23dc2626' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230b3c5d'/%3E%3Cpath d='M22 98H106M26 92C52 88 78 66 98 28' fill='none' stroke='%2338bdf8' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M32 94C58 91 82 76 102 48' fill='none' stroke='%230284c7' stroke-width='4' stroke-linecap='round' opacity='0.85'/%3E%3Cpath d='M68 62V98M68 62H104' fill='none' stroke='%23f87171' stroke-width='3.5' stroke-dasharray='5 4'/%3E%3Ccircle cx='68' cy='62' r='8' fill='%23dc2626' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E" />
 
   <style>
     /* =========================================================================
-       VARIABLES DE DISEÑO Y RESET MODERNO (100% CSS PURO OFFLINE)
+       VARIABLES DE DISEÑO (100% CSS PURO AUTOCONTENIDO, MODO CLARO CIENTÍFICO)
        ========================================================================= */
     :root {
       --bg-page: #f4f6f9;
       --bg-card: #ffffff;
       --bg-subtle: #f8fafc;
-      --bg-muted: #f1f5f9;
-      --navy: #0f2942;
-      --navy-light: #1a3d5e;
-      --accent-blue: #0284c7;
-      --accent-blue-soft: #e0f2fe;
-      --accent-green: #059669;
-      --accent-green-soft: #d1fae5;
-      --accent-red: #dc2626;
-      --accent-red-soft: #fee2e2;
-      --accent-amber: #d97706;
-      --accent-purple: #7c3aed;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
+      --bg-muted: #eef2f6;
+      --accent: #0b3c5d;
+      --accent-hover: #134f78;
+      --blue: #0284c7;
+      --blue-soft: #e0f2fe;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --purple: #7c3aed;
+      --border: #dde3ea;
+      --border-strong: #c6d0dc;
       --text-main: #0f172a;
       --text-body: #334155;
       --text-muted: #64748b;
-      --radius-lg: 16px;
-      --radius-md: 12px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
       --radius-sm: 8px;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 12px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 1px 2px rgba(11, 60, 93, 0.05), 0 4px 12px rgba(11, 60, 93, 0.03);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.14);
       --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
     }
@@ -77,25 +80,26 @@
     }
 
     /* =========================================================================
-       BARRA SUPERIOR (HEADER)
+       BARRA SUPERIOR CON SELECTOR DUAL DE UNIDADES (SI ↔ INGLÉS)
        ========================================================================= */
     .topbar {
-      background: linear-gradient(135deg, var(--navy) 0%, #153554 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, #124d73 100%);
       color: #ffffff;
-      padding: 12px 16px;
+      padding: 10px 14px;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 2px 10px rgba(15, 41, 66, 0.18);
+      box-shadow: 0 2px 10px rgba(11, 60, 93, 0.2);
     }
 
     .topbar-inner {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
@@ -106,11 +110,11 @@
     }
 
     .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -119,79 +123,95 @@
 
     .brand-text h1 {
       margin: 0;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       letter-spacing: -0.01em;
       line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .brand-text p {
       margin: 2px 0 0;
-      font-size: 11.5px;
+      font-size: 11px;
       color: #bae6fd;
       opacity: 0.92;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    .topbar-actions {
+    .topbar-controls {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      flex-shrink: 0;
+    }
+
+    /* Selector segmentado SI / Inglés */
+    .unit-segmented {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .unit-btn {
+      border: none;
+      background: transparent;
+      color: #dbeafe;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .unit-btn:hover {
+      color: #ffffff;
+    }
+
+    .unit-btn.active {
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+    }
+
+    .unit-btn .unit-sub {
+      display: none;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    @media (min-width: 640px) {
+      .unit-btn .unit-sub {
+        display: inline;
+      }
     }
 
     .pill-pressure {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
       padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 12px;
+      border-radius: 9px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s ease;
     }
 
     .pill-pressure:hover {
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .btn-install {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--accent-blue);
-      color: #ffffff;
-      border: none;
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: filter 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-install:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-install:active {
-      transform: scale(0.97);
+      background: rgba(255, 255, 255, 0.22);
     }
 
     /* =========================================================================
-       LAYOUT PRINCIPAL (MOBILE-FIRST -> 2 COLUMNAS EN >= 960px)
+       LAYOUT RESPONSIVO (1 COLUMNA MÓVIL → 2 COLUMNAS ESCRITORIO)
        ========================================================================= */
-    .app-container {
-      max-width: 1440px;
+    .app-layout {
+      max-width: 1480px;
       margin: 0 auto;
       padding: 12px;
       display: grid;
@@ -199,16 +219,15 @@
       gap: 14px;
     }
 
-    @media (min-width: 960px) {
-      .app-container {
-        padding: 18px 20px 24px;
-        grid-template-columns: minmax(0, 1.85fr) minmax(360px, 1fr);
+    @media (min-width: 980px) {
+      .app-layout {
+        padding: 16px 20px 24px;
+        grid-template-columns: minmax(0, 1.85fr) minmax(380px, 1fr);
         align-items: start;
         gap: 18px;
       }
     }
 
-    /* Tarjeta base */
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -218,15 +237,14 @@
     }
 
     /* =========================================================================
-       COLUMNA CARTA: HUD EN VIVO + CANVAS + CHIPS + ACCIONES RÁPIDAS
+       COLUMNA IZQUIERDA: HUD (6 LECTURAS) + CANVAS HIDPI + LEYENDA
        ========================================================================= */
-    .chart-column {
+    .chart-col {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    /* HUD en vivo (fijo sobre la carta para lectura instantánea móvil/escritorio) */
     .hud-bar {
       background: var(--bg-subtle);
       border-bottom: 1px solid var(--border);
@@ -236,7 +254,7 @@
       gap: 8px;
     }
 
-    .hud-header {
+    .hud-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -249,25 +267,39 @@
       align-items: center;
       gap: 6px;
       font-weight: 600;
-      color: var(--navy);
+      color: var(--accent);
+      min-width: 0;
+    }
+
+    .hud-status span:last-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .status-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--accent-green);
-      display: inline-block;
+      background: var(--green);
+      flex-shrink: 0;
     }
 
     .status-dot.warn {
-      background: var(--accent-red);
+      background: var(--red);
     }
 
+    /* 6 tarjetas HUD: 3x2 en móvil, 6x1 en pantallas >= 640px */
     .hud-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
+    }
+
+    @media (min-width: 640px) {
+      .hud-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
     }
 
     .hud-item {
@@ -281,16 +313,16 @@
 
     .hud-item-label {
       display: block;
-      font-size: 10px;
+      font-size: 10.5px;
       font-weight: 600;
       color: var(--text-muted);
-      line-height: 1.1;
-      margin-bottom: 3px;
+      line-height: 1.15;
+      margin-bottom: 2px;
     }
 
     .hud-item-val {
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-main);
       white-space: nowrap;
@@ -298,36 +330,35 @@
       text-overflow: ellipsis;
     }
 
-    @media (min-width: 600px) {
-      .hud-item-val {
-        font-size: 14px;
-      }
-      .hud-item-label {
-        font-size: 11px;
-      }
+    .hud-item-unit {
+      display: block;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
     }
 
-    .hud-item.tbs { border-top: 2.5px solid var(--accent-red); }
-    .hud-item.tbh { border-top: 2.5px solid var(--accent-green); }
-    .hud-item.tpr { border-top: 2.5px solid var(--accent-blue); }
-    .hud-item.hum { border-top: 2.5px solid var(--navy); }
-    .hud-item.hr  { border-top: 2.5px solid #0ea5e9; }
+    .hud-item.c-tbs { border-top: 2.5px solid var(--red); }
+    .hud-item.c-tbh { border-top: 2.5px solid var(--green); }
+    .hud-item.c-tpr { border-top: 2.5px solid var(--blue); }
+    .hud-item.c-hum { border-top: 2.5px solid var(--accent); }
+    .hud-item.c-hr  { border-top: 2.5px solid #0ea5e9; }
+    .hud-item.c-ent { border-top: 2.5px solid var(--amber); }
 
-    /* Contenedor del Canvas HiDPI */
+    /* Contenedor Canvas responsivo */
     .canvas-wrapper {
       position: relative;
       width: 100%;
-      height: 54vh;
+      height: 52vh;
       min-height: 360px;
-      max-height: 560px;
+      max-height: 540px;
       background: #ffffff;
       user-select: none;
       -webkit-user-select: none;
     }
 
-    @media (min-width: 960px) {
+    @media (min-width: 980px) {
       .canvas-wrapper {
-        height: 620px;
+        height: 610px;
         max-height: 74vh;
       }
     }
@@ -340,9 +371,9 @@
       cursor: crosshair;
     }
 
-    /* Barra de chips de isolíneas y leyenda */
+    /* Leyenda de guías y ayuda táctil debajo del canvas */
     .chart-footer {
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-top: 1px solid var(--border);
       background: var(--bg-subtle);
       display: flex;
@@ -350,57 +381,45 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
     }
 
-    .chip-group {
+    .guide-legend {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 10px;
     }
 
-    .chip-toggle {
+    .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: #ffffff;
-      color: var(--text-muted);
-      font-size: 12px;
+      gap: 5px;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      color: var(--text-body);
     }
 
-    .chip-toggle .swatch {
-      width: 12px;
-      height: 3px;
-      border-radius: 2px;
+    .legend-line {
+      width: 14px;
+      height: 0;
+      border-top: 2px dashed currentColor;
       display: inline-block;
     }
 
-    .chip-toggle.active {
-      border-color: var(--navy);
-      background: #f0f9ff;
-      color: var(--navy);
+    .legend-line.dotted {
+      border-top-style: dotted;
     }
 
-    .chart-hint {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    /* Barra de acciones rápidas (muy útil justo debajo de la carta en móvil) */
-    .quick-actions {
+    /* Barra de acciones rápidas bajo la carta */
+    .quick-bar {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
     }
 
-    @media (min-width: 960px) {
-      .quick-actions {
+    @media (min-width: 980px) {
+      .quick-bar {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
@@ -413,7 +432,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 10px 6px;
+      padding: 9px 6px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: #ffffff;
@@ -426,7 +445,7 @@
       text-align: center;
     }
 
-    @media (min-width: 960px) {
+    @media (min-width: 980px) {
       .qa-btn {
         flex-direction: row;
         padding: 9px 14px;
@@ -444,8 +463,8 @@
     }
 
     .qa-btn.primary {
-      background: var(--accent-red);
-      border-color: var(--accent-red);
+      background: var(--red);
+      border-color: var(--red);
       color: #ffffff;
     }
 
@@ -454,19 +473,19 @@
     }
 
     /* =========================================================================
-       COLUMNA PANELES CON PESTAÑAS (PROPIEDADES / RANGOS Y P / PUNTOS)
+       PANEL DERECHO CON 4 PESTAÑAS LIMPIAS
        ========================================================================= */
-    .side-column {
+    .side-col {
       display: flex;
       flex-direction: column;
     }
 
     .tabs-nav {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       background: var(--bg-muted);
       padding: 5px;
-      gap: 5px;
+      gap: 4px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -474,16 +493,17 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 9px 6px;
-      border-radius: 10px;
-      font-size: 12.5px;
+      padding: 8px 4px;
+      border-radius: 8px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     .tab-btn:hover {
@@ -492,18 +512,18 @@
 
     .tab-btn.active {
       background: #ffffff;
-      color: var(--navy);
+      color: var(--accent);
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
     }
 
     .badge-count {
-      background: var(--accent-red);
+      background: var(--red);
       color: #ffffff;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
-      min-width: 18px;
+      min-width: 17px;
       text-align: center;
     }
 
@@ -517,10 +537,18 @@
     }
 
     /* =========================================================================
-       GRUPOS DE PROPIEDADES (15 PROPIEDADES ORGANIZADAS)
+       PESTAÑA 1: 15 PROPIEDADES COMPLETAS
        ========================================================================= */
+    .prop-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
     .prop-section {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .prop-section:last-child {
@@ -528,12 +556,12 @@
     }
 
     .prop-section-title {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
-      margin: 0 0 8px;
+      margin: 0 0 6px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -542,14 +570,14 @@
     .prop-section-title::before {
       content: "";
       width: 4px;
-      height: 12px;
+      height: 11px;
       border-radius: 2px;
-      background: var(--accent-blue);
+      background: var(--blue);
       display: inline-block;
     }
 
-    .prop-section-title.green::before { background: var(--accent-green); }
-    .prop-section-title.navy::before  { background: var(--navy); }
+    .prop-section-title.green::before { background: var(--green); }
+    .prop-section-title.navy::before  { background: var(--accent); }
 
     .prop-table {
       border: 1px solid var(--border);
@@ -562,7 +590,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 8px 11px;
+      padding: 7px 10px;
       border-bottom: 1px solid var(--bg-muted);
       gap: 8px;
       font-size: 12.5px;
@@ -583,8 +611,7 @@
 
     .prop-sym {
       color: var(--text-muted);
-      font-size: 11.5px;
-      margin-left: 3px;
+      font-size: 11px;
     }
 
     .prop-value-wrap {
@@ -597,43 +624,59 @@
 
     .prop-val {
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-main);
     }
 
     .prop-unit {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
-      min-width: 58px;
+      min-width: 68px;
       text-align: left;
     }
 
+    .ref-note {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+
+    .ref-note.visible {
+      display: block;
+    }
+
     /* =========================================================================
-       FORMULARIOS, ATAJOS Y VALIDACIONES (RANGOS Y P / INGRESO MANUAL)
+       FORMULARIOS, BOTONES, CAJAS DE AYUDA Y CHECKBOXES
        ========================================================================= */
-    .form-section {
-      margin-bottom: 16px;
+    .form-block {
+      margin-bottom: 14px;
       padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
-    .form-section:last-child {
+    .form-block:last-child {
       margin-bottom: 0;
       padding-bottom: 0;
       border-bottom: none;
     }
 
-    .section-heading {
+    .block-title {
       font-size: 13px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--accent);
       margin: 0 0 10px;
     }
 
-    .input-grid-2 {
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 9px;
     }
 
     .field {
@@ -650,7 +693,7 @@
 
     .field input, .field select {
       width: 100%;
-      padding: 9px 10px;
+      padding: 8.5px 10px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: #ffffff;
@@ -662,35 +705,146 @@
     }
 
     .field input:focus, .field select:focus {
-      border-color: var(--accent-blue);
+      border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
     }
 
+    .helper-range-box {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-body);
+      line-height: 1.45;
+    }
+
+    .helper-range-box strong {
+      color: var(--accent);
+    }
+
+    .msg-error {
+      display: none;
+      margin-top: 9px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--red-soft);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .msg-error.visible {
+      display: block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9.5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .btn-blue:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-red:hover {
+      background: #b91c1c;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      border-color: var(--border-strong);
+      color: var(--text-body);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 11.5px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     .preset-row {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       margin-top: 8px;
     }
 
     .preset-btn {
-      flex: 1 1 auto;
-      padding: 7px 9px;
+      padding: 7px 6px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-subtle);
       color: var(--text-body);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
       text-align: center;
+      line-height: 1.3;
     }
 
     .preset-btn:hover {
-      border-color: var(--accent-blue);
-      background: var(--accent-blue-soft);
-      color: var(--navy);
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--accent);
+    }
+
+    .preset-btn small {
+      display: block;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 10px;
     }
 
     .alt-box {
@@ -715,100 +869,58 @@
       border: 1px solid var(--border-strong);
       font-size: 13px;
       font-weight: 600;
+      outline: none;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid transparent;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+    .alt-row input:focus {
+      border-color: var(--blue);
     }
 
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-navy {
-      background: var(--navy);
-      color: #ffffff;
-    }
-
-    .btn-navy:hover {
-      background: var(--navy-light);
-    }
-
-    .btn-blue {
-      background: var(--accent-blue);
-      color: #ffffff;
-    }
-
-    .btn-blue:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn-red {
-      background: var(--accent-red);
-      color: #ffffff;
-    }
-
-    .btn-red:hover {
-      background: #b91c1c;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      border-color: var(--border-strong);
-      color: var(--text-body);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-subtle);
-      color: var(--text-main);
-    }
-
-    .btn-full {
-      width: 100%;
-    }
-
-    .btn-row {
+    /* Checkboxes de isolíneas */
+    .iso-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 10px;
     }
 
-    .msg-error {
-      display: none;
-      margin-top: 10px;
-      padding: 9px 11px;
+    .iso-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      background: var(--accent-red-soft);
-      border: 1px solid #fca5a5;
-      color: #991b1b;
+      background: var(--bg-subtle);
       font-size: 12px;
-      font-weight: 500;
-      line-height: 1.4;
+      font-weight: 600;
+      color: var(--text-body);
+      cursor: pointer;
+      user-select: none;
     }
 
-    .msg-error.visible {
-      display: block;
+    .iso-check input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     /* =========================================================================
-       LISTA DE PUNTOS FIJADOS Y TARJETA DE DIFERENCIAS DE PROCESO
+       PESTAÑA 4: PROCESO (LISTA DE PUNTOS + DELTAS ΔT, ΔH, Δh, ΔHR)
        ========================================================================= */
     .points-list {
       display: flex;
       flex-direction: column;
       gap: 7px;
-      max-height: 230px;
+      max-height: 240px;
       overflow-y: auto;
     }
 
@@ -826,12 +938,12 @@
     }
 
     .point-item:hover {
-      border-color: var(--accent-blue);
+      border-color: var(--blue);
       background: #f8fbff;
     }
 
     .point-item.selected {
-      border-color: var(--accent-red);
+      border-color: var(--red);
       background: #fff5f5;
     }
 
@@ -842,9 +954,9 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: var(--accent-red);
+      background: var(--red);
       color: #ffffff;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       flex-shrink: 0;
     }
@@ -855,25 +967,25 @@
     }
 
     .point-main {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .point-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
     .point-del {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
+      border-radius: 7px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      font-size: 16px;
+      font-size: 17px;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
@@ -882,8 +994,8 @@
     }
 
     .point-del:hover {
-      background: var(--accent-red-soft);
-      color: var(--accent-red);
+      background: var(--red-soft);
+      color: var(--red);
     }
 
     .empty-state {
@@ -896,9 +1008,8 @@
       line-height: 1.5;
     }
 
-    /* Tarjeta de Diferencias de Proceso */
     .delta-card {
-      background: linear-gradient(135deg, #0f2942 0%, #173a5c 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, #154d73 100%);
       color: #ffffff;
       border-radius: var(--radius-md);
       padding: 12px;
@@ -925,9 +1036,9 @@
     }
 
     .delta-selectors select {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.15);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: 6px;
       padding: 3px 6px;
       font-size: 11.5px;
@@ -942,13 +1053,13 @@
 
     .delta-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
     .delta-metric {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: var(--radius-sm);
       padding: 8px 6px;
       text-align: center;
@@ -961,11 +1072,11 @@
     }
 
     .delta-metric-val {
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
       color: #ffffff;
       display: block;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .delta-metric-sub {
@@ -976,14 +1087,14 @@
     }
 
     /* =========================================================================
-       TOAST Y MODAL DE INSTALACIÓN PWA
+       TOAST DE NOTIFICACIÓN (SIN ALERT INTRUSIVO)
        ========================================================================= */
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: var(--navy);
+      background: var(--accent);
       color: #ffffff;
       padding: 10px 16px;
       border-radius: 999px;
@@ -993,7 +1104,7 @@
       z-index: 90;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       max-width: 92vw;
       text-align: center;
     }
@@ -1001,48 +1112,6 @@
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      z-index: 80;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      max-width: 440px;
-      width: 100%;
-      padding: 18px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border);
-    }
-
-    .modal-box h2 {
-      margin: 0 0 8px;
-      font-size: 16px;
-      color: var(--navy);
-    }
-
-    .modal-box p, .modal-box li {
-      font-size: 13px;
-      color: var(--text-body);
-      line-height: 1.5;
-    }
-
-    .modal-box ol {
-      padding-left: 18px;
-      margin: 8px 0 14px;
     }
   </style>
 </head>
@@ -1053,161 +1122,169 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 20h18" />
             <path d="M4 18c5-1 10-5 15-14" />
             <circle cx="13" cy="13" r="2.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.3" />
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Carta Psicrométrica</h1>
-          <p>ASHRAE Hyland-Wexler · 100% Offline</p>
+          <h1>Carta Psicrométrica Interactiva</h1>
+          <p>ASHRAE Hyland-Wexler · Sistema Dual SI / Inglés</p>
         </div>
       </div>
 
-      <div class="topbar-actions">
+      <div class="topbar-controls">
+        <!-- Selector segmentado SI ↔ Inglés (IP) -->
+        <div class="unit-segmented" role="group" aria-label="Sistema de unidades">
+          <button type="button" id="btnUnitSI" class="unit-btn active" data-unit="SI">
+            SI <span class="unit-sub">(°C · kJ/kg · kPa)</span>
+          </button>
+          <button type="button" id="btnUnitIP" class="unit-btn" data-unit="IP">
+            Inglés <span class="unit-sub">(°F · BTU/lb · psia)</span>
+          </button>
+        </div>
+
+        <!-- Botón de acceso rápido a Presión -->
         <button type="button" id="btnTopPressure" class="pill-pressure mono" title="Cambiar presión o rangos">
           <span>P:</span>
           <strong id="topPressureVal">101.325</strong>
-          <span>kPa</span>
-        </button>
-        <button type="button" id="btnInstallApp" class="btn-install" title="Instalar en tu teléfono">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
-          </svg>
-          <span>App</span>
+          <span id="topPressureUnit">kPa</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== CONTENEDOR PRINCIPAL ==================== -->
-  <main class="app-container">
+  <!-- ==================== LAYOUT PRINCIPAL ==================== -->
+  <main class="app-layout">
 
-    <!-- COLUMNA IZQUIERDA: CARTA PSICROMÉTRICA + HUD + ACCIONES RÁPIDAS -->
-    <section class="chart-column">
+    <!-- COLUMNA IZQUIERDA: HUD (6 LECTURAS) + CANVAS + ACCIONES RÁPIDAS -->
+    <section class="chart-col">
       <div class="card">
 
-        <!-- HUD en vivo (5 lecturas clave visibles siempre sobre la carta) -->
+        <!-- Barra HUD compacta con las 6 lecturas clave en vivo -->
         <div class="hud-bar">
-          <div class="hud-header">
+          <div class="hud-meta">
             <div class="hud-status">
               <span id="hudStatusDot" class="status-dot"></span>
-              <span id="hudStatusText">Punto activo — arrastra sobre la carta</span>
+              <span id="hudStatusText">Punto inicial de referencia</span>
             </div>
-            <span id="hudBoilInfo" class="mono" style="color: var(--text-muted); font-size: 11px;">T_eb ≈ 100.0 °C</span>
+            <span id="hudBoilInfo" class="mono" style="color:var(--text-muted);font-size:11px;flex-shrink:0;">T_eb ≈ 100.0 °C</span>
           </div>
 
           <div class="hud-grid">
-            <div class="hud-item tbs">
-              <span class="hud-item-label">T<sub>bs</sub> (°C)</span>
+            <div class="hud-item c-tbs">
+              <span class="hud-item-label">T<sub>bs</sub></span>
               <span id="hudTbs" class="hud-item-val mono">25.00</span>
+              <span class="hud-item-unit u-temp">°C</span>
             </div>
-            <div class="hud-item tbh">
-              <span class="hud-item-label">T<sub>bh</sub> (°C)</span>
-              <span id="hudTbh" class="hud-item-val mono">17.85</span>
+            <div class="hud-item c-tbh">
+              <span class="hud-item-label">T<sub>bh</sub></span>
+              <span id="hudTbh" class="hud-item-val mono" style="color:var(--green);">17.89</span>
+              <span class="hud-item-unit u-temp">°C</span>
             </div>
-            <div class="hud-item tpr">
-              <span class="hud-item-label">T<sub>pr</sub> (°C)</span>
-              <span id="hudTpr" class="hud-item-val mono">13.86</span>
+            <div class="hud-item c-tpr">
+              <span class="hud-item-label">T<sub>pr</sub></span>
+              <span id="hudTpr" class="hud-item-val mono" style="color:var(--blue);">13.86</span>
+              <span class="hud-item-unit u-temp">°C</span>
             </div>
-            <div class="hud-item hum">
-              <span class="hud-item-label">H (g/kg)</span>
-              <span id="hudHg" class="hud-item-val mono">9.89</span>
+            <div class="hud-item c-hum">
+              <span class="hud-item-label">H</span>
+              <span id="hudH" class="hud-item-val mono">0.00988</span>
+              <span class="hud-item-unit u-hprim">kg/kg a.s.</span>
             </div>
-            <div class="hud-item hr">
-              <span class="hud-item-label">HR (%)</span>
+            <div class="hud-item c-hr">
+              <span class="hud-item-label">HR</span>
               <span id="hudHr" class="hud-item-val mono">50.0%</span>
+              <span class="hud-item-unit">relativa</span>
+            </div>
+            <div class="hud-item c-ent">
+              <span class="hud-item-label">Entalpía h</span>
+              <span id="hudEnth" class="hud-item-val mono" style="color:var(--amber);">50.33</span>
+              <span class="hud-item-unit u-enth">kJ/kg a.s.</span>
             </div>
           </div>
         </div>
 
-        <!-- Canvas HiDPI Interactiva -->
+        <!-- Canvas HiDPI Interactivo -->
         <div id="canvasWrapper" class="canvas-wrapper">
           <canvas id="psychroCanvas"></canvas>
         </div>
 
-        <!-- Chips de Isolíneas y ayuda rápida -->
+        <!-- Leyenda de guías de lectura visual -->
         <div class="chart-footer">
-          <div class="chip-group" role="group" aria-label="Mostrar u ocultar isolíneas">
-            <button type="button" class="chip-toggle active" data-layer="hr">
-              <span class="swatch" style="background:#0284c7;"></span>HR (%)
-            </button>
-            <button type="button" class="chip-toggle active" data-layer="tbh">
-              <span class="swatch" style="background:#059669;"></span>T<sub>bh</sub>
-            </button>
-            <button type="button" class="chip-toggle active" data-layer="enth">
-              <span class="swatch" style="background:#d97706;"></span>Entalpía h
-            </button>
-            <button type="button" class="chip-toggle active" data-layer="vh">
-              <span class="swatch" style="background:#7c3aed;"></span>Vol. v<sub>H</sub>
-            </button>
+          <div class="guide-legend">
+            <span class="legend-item" style="color:var(--red);"><span class="legend-line"></span>T<sub>bs</sub> / H</span>
+            <span class="legend-item" style="color:var(--blue);"><span class="legend-line dotted"></span>T<sub>pr</sub></span>
+            <span class="legend-item" style="color:var(--green);"><span class="legend-line dotted"></span>T<sub>bh</sub></span>
+            <span class="legend-item" style="color:var(--amber);"><span class="legend-line dotted"></span>Isoentálpica h</span>
           </div>
-          <span class="chart-hint">Toca/arrastra para explorar · Clic izq. en PC fija punto</span>
+          <span>Arrastra para leer · Clic izq. (PC) fija punto · Clic der. deshace</span>
         </div>
       </div>
 
-      <!-- Barra de Acciones Rápidas (ideal en móvil) -->
-      <div class="quick-actions">
+      <!-- Barra de Acciones Rápidas (móvil y escritorio) -->
+      <div class="quick-bar">
         <button type="button" id="qaPinCurrent" class="qa-btn primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4" /><path d="M12 2v4m0 12v4M2 12h4m12 0h4" />
           </svg>
           <span>Fijar Punto</span>
         </button>
+        <button type="button" id="qaGoIngresar" class="qa-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14m-7-7h14" />
+          </svg>
+          <span>Ingresar (T, h...)</span>
+        </button>
         <button type="button" id="qaGoRanges" class="qa-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6" />
           </svg>
           <span>Rangos y P</span>
         </button>
-        <button type="button" id="qaGoManual" class="qa-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14m-7-7h14" />
+        <button type="button" id="qaGoProcess" class="qa-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14m-5-5l5 5-5 5" />
           </svg>
-          <span>Ingreso Manual</span>
-        </button>
-        <button type="button" id="qaClearPoints" class="qa-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 6h18m-2 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2" />
-          </svg>
-          <span>Limpiar</span>
+          <span>Proceso</span>
         </button>
       </div>
     </section>
 
-    <!-- COLUMNA DERECHA: PANEL CON PESTAÑAS LIMPIAS -->
-    <aside id="sidePanel" class="side-column card">
-      <!-- Navegación por Pestañas -->
+    <!-- COLUMNA DERECHA: PANEL LATERAL CON 4 PESTAÑAS -->
+    <aside id="sidePanel" class="side-col card">
       <nav class="tabs-nav" role="tablist">
-        <button type="button" class="tab-btn active" data-tab="props" role="tab" aria-selected="true">
-          Propiedades
-        </button>
-        <button type="button" class="tab-btn" data-tab="ranges" role="tab" aria-selected="false">
-          Rangos y P
-        </button>
-        <button type="button" class="tab-btn" data-tab="points" role="tab" aria-selected="false">
-          Puntos <span id="tabPointsBadge" class="badge-count">0</span>
+        <button type="button" class="tab-btn active" data-tab="props" role="tab" aria-selected="true">Propiedades</button>
+        <button type="button" class="tab-btn" data-tab="input" role="tab" aria-selected="false">Ingresar</button>
+        <button type="button" class="tab-btn" data-tab="ranges" role="tab" aria-selected="false">Rangos y P</button>
+        <button type="button" class="tab-btn" data-tab="process" role="tab" aria-selected="false">
+          Proceso <span id="tabPointsBadge" class="badge-count">0</span>
         </button>
       </nav>
 
-      <!-- ==================== PESTAÑA 1: 15 PROPIEDADES ==================== -->
+      <!-- ==================== PESTAÑA 1: PROPIEDADES (15) ==================== -->
       <div id="tab-props" class="tab-panel active" role="tabpanel">
+        <div class="prop-top-bar">
+          <span style="font-size:12px;font-weight:700;color:var(--accent);">15 Propiedades Psicrométricas</span>
+          <button type="button" id="btnPinFromProps" class="btn btn-red btn-sm">Fijar punto actual</button>
+        </div>
+
         <!-- Grupo 1: Temperaturas -->
         <div class="prop-section">
           <h3 class="prop-section-title">Temperaturas</h3>
           <div class="prop-table">
             <div class="prop-row">
               <span class="prop-name">Bulbo seco <span class="prop-sym">(T<sub>bs</sub>)</span></span>
-              <span class="prop-value-wrap"><span id="p_T_bs" class="prop-val mono">—</span><span class="prop-unit">°C</span></span>
+              <span class="prop-value-wrap"><span id="p_T_bs" class="prop-val mono">—</span><span class="prop-unit u-temp">°C</span></span>
             </div>
             <div class="prop-row">
               <span class="prop-name">Bulbo húmedo <span class="prop-sym">(T<sub>bh</sub>)</span></span>
-              <span class="prop-value-wrap"><span id="p_T_bh" class="prop-val mono" style="color:var(--accent-green);">—</span><span class="prop-unit">°C</span></span>
+              <span class="prop-value-wrap"><span id="p_T_bh" class="prop-val mono" style="color:var(--green);">—</span><span class="prop-unit u-temp">°C</span></span>
             </div>
             <div class="prop-row">
               <span class="prop-name">Punto de rocío <span class="prop-sym">(T<sub>pr</sub>)</span></span>
-              <span class="prop-value-wrap"><span id="p_T_pr" class="prop-val mono" style="color:var(--accent-blue);">—</span><span class="prop-unit">°C</span></span>
+              <span class="prop-value-wrap"><span id="p_T_pr" class="prop-val mono" style="color:var(--blue);">—</span><span class="prop-unit u-temp">°C</span></span>
             </div>
           </div>
         </div>
@@ -1218,11 +1295,11 @@
           <div class="prop-table">
             <div class="prop-row">
               <span class="prop-name">Humedad absoluta <span class="prop-sym">(H)</span></span>
-              <span class="prop-value-wrap"><span id="p_H" class="prop-val mono">—</span><span class="prop-unit">kg/kg a.s.</span></span>
+              <span class="prop-value-wrap"><span id="p_H" class="prop-val mono">—</span><span class="prop-unit u-hprim">kg/kg a.s.</span></span>
             </div>
             <div class="prop-row">
               <span class="prop-name">Humedad absoluta <span class="prop-sym">(H)</span></span>
-              <span class="prop-value-wrap"><span id="p_H_g" class="prop-val mono">—</span><span class="prop-unit">g/kg a.s.</span></span>
+              <span class="prop-value-wrap"><span id="p_H_sec" class="prop-val mono">—</span><span class="prop-unit u-hsec">g/kg a.s.</span></span>
             </div>
             <div class="prop-row">
               <span class="prop-name">Humedad relativa <span class="prop-sym">(HR)</span></span>
@@ -1234,11 +1311,11 @@
             </div>
             <div class="prop-row">
               <span class="prop-name">Presión parcial vapor <span class="prop-sym">(P<sub>v</sub>)</span></span>
-              <span class="prop-value-wrap"><span id="p_Pv" class="prop-val mono">—</span><span class="prop-unit">kPa</span></span>
+              <span class="prop-value-wrap"><span id="p_Pv" class="prop-val mono">—</span><span class="prop-unit u-pres">kPa</span></span>
             </div>
             <div class="prop-row">
               <span class="prop-name">Presión saturación <span class="prop-sym">(P<sub>sat</sub>)</span></span>
-              <span class="prop-value-wrap"><span id="p_P_sat" class="prop-val mono">—</span><span class="prop-unit">kPa</span></span>
+              <span class="prop-value-wrap"><span id="p_P_sat" class="prop-val mono">—</span><span class="prop-unit u-pres">kPa</span></span>
             </div>
             <div class="prop-row">
               <span class="prop-name">Fracción molar agua <span class="prop-sym">(y<sub>w</sub>)</span></span>
@@ -1253,165 +1330,223 @@
           <div class="prop-table">
             <div class="prop-row">
               <span class="prop-name">Entalpía específica <span class="prop-sym">(h)</span></span>
-              <span class="prop-value-wrap"><span id="p_h" class="prop-val mono">—</span><span class="prop-unit">kJ/kg a.s.</span></span>
+              <span class="prop-value-wrap"><span id="p_h" class="prop-val mono" style="color:var(--amber);">—</span><span class="prop-unit u-enth">kJ/kg a.s.</span></span>
             </div>
             <div class="prop-row">
               <span class="prop-name">Volumen húmedo <span class="prop-sym">(v<sub>H</sub>)</span></span>
-              <span class="prop-value-wrap"><span id="p_v_H" class="prop-val mono">—</span><span class="prop-unit">m³/kg a.s.</span></span>
+              <span class="prop-value-wrap"><span id="p_v_H" class="prop-val mono">—</span><span class="prop-unit u-vh">m³/kg a.s.</span></span>
             </div>
             <div class="prop-row">
               <span class="prop-name">Densidad aire seco <span class="prop-sym">(ρ<sub>as</sub>)</span></span>
-              <span class="prop-value-wrap"><span id="p_rho_as" class="prop-val mono">—</span><span class="prop-unit">kg a.s./m³</span></span>
+              <span class="prop-value-wrap"><span id="p_rho_as" class="prop-val mono">—</span><span class="prop-unit u-rho">kg/m³</span></span>
             </div>
             <div class="prop-row">
               <span class="prop-name">Densidad aire húmedo <span class="prop-sym">(ρ<sub>ah</sub>)</span></span>
-              <span class="prop-value-wrap"><span id="p_rho_ah" class="prop-val mono">—</span><span class="prop-unit">kg/m³</span></span>
+              <span class="prop-value-wrap"><span id="p_rho_ah" class="prop-val mono">—</span><span class="prop-unit u-rho">kg/m³</span></span>
             </div>
             <div class="prop-row">
               <span class="prop-name">Calor húmedo <span class="prop-sym">(c<sub>s</sub>)</span></span>
-              <span class="prop-value-wrap"><span id="p_c_s" class="prop-val mono">—</span><span class="prop-unit">kJ/(kg·°C)</span></span>
+              <span class="prop-value-wrap"><span id="p_c_s" class="prop-val mono">—</span><span class="prop-unit u-cs">kJ/(kg·°C)</span></span>
             </div>
           </div>
+        </div>
+
+        <!-- Nota de referencia ASHRAE IP (visible solo en modo Inglés) -->
+        <div id="ipRefNote" class="ref-note">
+          <strong>Referencia ASHRAE IP:</strong> Entalpía del aire seco = 0 BTU/lb a 0 °F y agua líquida saturada = 0 BTU/lb a 32 °F
+          (<span class="mono">h<sub>IP</sub> = (h<sub>SI</sub> + 17.884) / 2.326</span>).
         </div>
       </div>
 
-      <!-- ==================== PESTAÑA 2: RANGOS Y PRESIÓN ==================== -->
-      <div id="tab-ranges" class="tab-panel" role="tabpanel">
-        <!-- Rangos de Temperatura y Humedad -->
-        <div class="form-section">
-          <h3 class="section-heading">Límites de la Carta</h3>
-          <div class="input-grid-2">
-            <div class="field">
-              <label for="inTmin">T<sub>mín</sub> (°C)</label>
-              <input id="inTmin" class="mono" type="number" step="1" min="-80" max="175" value="0" />
-            </div>
-            <div class="field">
-              <label for="inTmax">T<sub>máx</sub> (°C)</label>
-              <input id="inTmax" class="mono" type="number" step="1" min="-75" max="180" value="50" />
-            </div>
-            <div class="field">
-              <label for="inHmax">H<sub>máx</sub> (kg/kg)</label>
-              <input id="inHmax" class="mono" type="number" step="0.005" min="0.002" max="2.0" value="0.035" />
-            </div>
-            <div class="field">
-              <label for="inPressure">Presión P (kPa)</label>
-              <input id="inPressure" class="mono" type="number" step="0.1" min="10" max="500" value="101.325" />
-            </div>
-          </div>
+      <!-- ==================== PESTAÑA 2: INGRESAR PUNTO (4 MODOS) ==================== -->
+      <div id="tab-input" class="tab-panel" role="tabpanel">
+        <div class="form-block">
+          <h3 class="block-title">Lectura o Ingreso de Estado Psicrométrico</h3>
 
-          <div class="preset-row" aria-label="Atajos de rango térmico">
-            <button type="button" class="preset-btn" data-trange="0,50,0.035">Estándar (0–50 °C)</button>
-            <button type="button" class="preset-btn" data-trange="15,35,0.030">Zoom ambiente (15–35 °C)</button>
-            <button type="button" class="preset-btn" data-trange="20,100,0.120">Secado (20–100 °C)</button>
-          </div>
-        </div>
-
-        <!-- Atajos de Presión y Calculadora por Altitud -->
-        <div class="form-section">
-          <h3 class="section-heading">Presión Atmosférica y Altitud</h3>
-          <div class="preset-row" aria-label="Atajos de presión">
-            <button type="button" class="preset-btn" data-ppreset="101.325">101.325 kPa<br><span style="font-weight:400;color:var(--text-muted)">Nivel mar</span></button>
-            <button type="button" class="preset-btn" data-ppreset="84.5">84.5 kPa<br><span style="font-weight:400;color:var(--text-muted)">~1550 m</span></button>
-            <button type="button" class="preset-btn" data-ppreset="77.5">77.5 kPa<br><span style="font-weight:400;color:var(--text-muted)">~2240 m</span></button>
-          </div>
-
-          <div class="alt-box">
-            <label for="inAltitud" style="font-size:11.5px;font-weight:600;color:var(--text-body);display:block;">
-              Calculadora barométrica por altitud (m s.n.m.)
-            </label>
-            <div class="alt-row">
-              <input id="inAltitud" class="mono" type="number" step="10" min="-400" max="10000" placeholder="Ej. 1550" />
-              <button type="button" id="btnCalcAlt" class="btn btn-outline" style="padding:8px 12px;font-size:12px;">Calcular P</button>
-            </div>
-            <div id="altPreview" class="mono" style="font-size:11px;color:var(--text-muted);margin-top:5px;">
-              Fórmula ISA: P = 101.325·(1 − 2.25577×10⁻⁵·z)⁵·²⁵⁵⁸⁸
-            </div>
-          </div>
-
-          <div id="rangeError" class="msg-error" role="alert"></div>
-
-          <button type="button" id="btnApplyRanges" class="btn btn-navy btn-full" style="margin-top:12px;">
-            Aplicar Rangos y Presión
-          </button>
-        </div>
-      </div>
-
-      <!-- ==================== PESTAÑA 3: INGRESO MANUAL, PUNTOS Y PROCESO ==================== -->
-      <div id="tab-points" class="tab-panel" role="tabpanel">
-        <!-- Ingreso Manual -->
-        <div class="form-section">
-          <h3 class="section-heading">Ingreso Manual de Punto</h3>
-          <div class="field" style="margin-bottom:8px;">
-            <label for="selManualMode">Par de variables conocidas</label>
-            <select id="selManualMode">
-              <option value="tbh">(T_bs, T_bh) — Bulbo seco y bulbo húmedo</option>
-              <option value="hr">(T_bs, HR %) — Bulbo seco y humedad relativa</option>
-              <option value="h">(T_bs, H) — Bulbo seco y humedad absoluta</option>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="selInputMode">Par de propiedades conocidas</label>
+            <select id="selInputMode">
+              <option value="tbh">1. T_bs y T_bh — Bulbo seco y Bulbo húmedo</option>
+              <option value="hr">2. T_bs y HR — Bulbo seco y Humedad relativa</option>
+              <option value="h">3. T_bs y H — Bulbo seco y Humedad absoluta</option>
+              <option value="enth">4. T_bs y h — Bulbo seco y Entalpía</option>
             </select>
           </div>
-          <div class="input-grid-2">
+
+          <div class="grid-2">
             <div class="field">
-              <label for="inManV1">T<sub>bs</sub> (°C)</label>
+              <label id="lblInV1" for="inManV1">T<sub>bs</sub> (°C)</label>
               <input id="inManV1" class="mono" type="number" step="0.1" value="25.0" />
             </div>
             <div class="field">
-              <label id="lblManV2" for="inManV2">T<sub>bh</sub> (°C)</label>
-              <input id="inManV2" class="mono" type="number" step="0.1" value="20.0" />
+              <label id="lblInV2" for="inManV2">T<sub>bh</sub> (°C)</label>
+              <input id="inManV2" class="mono" type="number" step="0.1" value="17.9" />
             </div>
           </div>
 
-          <div id="manualError" class="msg-error" role="alert"></div>
+          <!-- Rango físico válido calculado en tiempo real -->
+          <div id="inputRangeHint" class="helper-range-box">
+            <!-- Dinámico según T_bs y modo elegido -->
+          </div>
 
+          <!-- Aviso de validación inline -->
+          <div id="inputErrorBox" class="msg-error" role="alert"></div>
+
+          <!-- Dos acciones: Leer sin fijar vs Fijar punto (P#) -->
           <div class="btn-row">
-            <button type="button" id="btnPinManual" class="btn btn-blue">Fijar Manual</button>
-            <button type="button" id="btnPinCursorTab" class="btn btn-red">Fijar Cursor</button>
+            <button type="button" id="btnReadOnChart" class="btn btn-blue">Leer en carta</button>
+            <button type="button" id="btnPinFromInput" class="btn btn-red">Fijar punto (P1)</button>
           </div>
         </div>
 
-        <!-- Lista de Puntos Fijados -->
-        <div class="form-section">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-            <h3 class="section-heading" style="margin:0;">Puntos Fijados</h3>
+        <div class="form-block" style="font-size:12px;color:var(--text-muted);line-height:1.5;">
+          <strong style="color:var(--accent);display:block;margin-bottom:4px;">Tip para lecturas con (T<sub>bs</sub>, h):</strong>
+          Al elegir <strong>T<sub>bs</sub> y h</strong>, la aplicación despeja la humedad absoluta exacta mediante
+          <span class="mono">H = (h<sub>SI</sub> − 1.006·T<sub>C</sub>) / (2501 + 1.86·T<sub>C</sub>)</span>
+          y traza la guía punteada ámbar a lo largo de la isoentálpica hasta la saturación.
+        </div>
+      </div>
+
+      <!-- ==================== PESTAÑA 3: RANGOS, PRESIÓN E ISOLÍNEAS ==================== -->
+      <div id="tab-ranges" class="tab-panel" role="tabpanel">
+        <div class="form-block">
+          <h3 class="block-title">Límites de la Carta y Presión</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="inTmin">T<sub>mín</sub> (<span class="u-temp">°C</span>)</label>
+              <input id="inTmin" class="mono" type="number" step="1" value="0" />
+            </div>
+            <div class="field">
+              <label for="inTmax">T<sub>máx</sub> (<span class="u-temp">°C</span>)</label>
+              <input id="inTmax" class="mono" type="number" step="1" value="50" />
+            </div>
+            <div class="field">
+              <label for="inHmax">H<sub>máx</sub> (<span class="u-hprim">kg/kg a.s.</span>)</label>
+              <input id="inHmax" class="mono" type="number" step="0.005" min="0.002" max="2.0" value="0.035" />
+            </div>
+            <div class="field">
+              <label for="inPressure">Presión P (<span class="u-pres">kPa</span>)</label>
+              <input id="inPressure" class="mono" type="number" step="0.1" value="101.325" />
+            </div>
+          </div>
+
+          <div id="rangeErrorBox" class="msg-error" role="alert"></div>
+
+          <div class="btn-row">
+            <button type="button" id="btnApplyRanges" class="btn btn-accent">Aplicar</button>
+            <button type="button" id="btnStandardRange" class="btn btn-outline">Rango estándar</button>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <h3 class="block-title">Atajos de Presión y Calculadora por Altitud</h3>
+          <div class="preset-row">
+            <button type="button" id="presetSea" class="preset-btn" data-pkpa="101.325">
+              <span class="p-val mono">101.325 kPa</span>
+              <small>Nivel del mar</small>
+            </button>
+            <button type="button" id="presetGdl" class="preset-btn" data-pkpa="84.5">
+              <span class="p-val mono">84.500 kPa</span>
+              <small id="lblAltGdl">~1550 m</small>
+            </button>
+            <button type="button" id="presetCdmx" class="preset-btn" data-pkpa="77.2">
+              <span class="p-val mono">77.200 kPa</span>
+              <small id="lblAltCdmx">~2240 m</small>
+            </button>
+          </div>
+
+          <div class="alt-box">
+            <label for="inAltitude" style="font-size:11.5px;font-weight:600;color:var(--text-body);display:block;">
+              Altitud barométrica Z (<span class="u-alt">m</span> s.n.m.)
+            </label>
+            <div class="alt-row">
+              <input id="inAltitude" class="mono" type="number" step="10" placeholder="Ej. 1550" />
+              <button type="button" id="btnCalcAltitude" class="btn btn-outline btn-sm">Calcular P</button>
+            </div>
+            <div id="altResultText" class="mono" style="font-size:10.5px;color:var(--text-muted);margin-top:5px;">
+              P = 101.325 · (1 − 2.25577×10⁻⁵ · Z_m)⁵·²⁵⁵⁹
+            </div>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <h3 class="block-title">Mostrar / Ocultar Isolíneas</h3>
+          <div class="iso-grid">
+            <label class="iso-check">
+              <input type="checkbox" id="chkLayerHR" checked />
+              <span class="swatch" style="background:#0284c7;"></span>
+              <span>HR (10–90%)</span>
+            </label>
+            <label class="iso-check">
+              <input type="checkbox" id="chkLayerTbh" checked />
+              <span class="swatch" style="background:#059669;"></span>
+              <span>Bulbo húmedo T<sub>bh</sub></span>
+            </label>
+            <label class="iso-check">
+              <input type="checkbox" id="chkLayerEnth" checked />
+              <span class="swatch" style="background:#d97706;"></span>
+              <span>Entalpía h</span>
+            </label>
+            <label class="iso-check">
+              <input type="checkbox" id="chkLayerVh" checked />
+              <span class="swatch" style="background:#7c3aed;"></span>
+              <span>Volumen v<sub>H</sub></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PESTAÑA 4: PROCESO Y PUNTOS FIJADOS ==================== -->
+      <div id="tab-process" class="tab-panel" role="tabpanel">
+        <div class="form-block">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;">
+            <h3 class="block-title" style="margin:0;">Puntos Fijados</h3>
             <div style="display:flex;gap:6px;">
-              <button type="button" id="btnCopyPoints" class="btn btn-outline" style="padding:5px 9px;font-size:11.5px;">Copiar tabla</button>
-              <button type="button" id="btnClearPointsTab" class="btn btn-outline" style="padding:5px 9px;font-size:11.5px;color:var(--accent-red);">Limpiar</button>
+              <button type="button" id="btnCopyTable" class="btn btn-outline btn-sm">Copiar tabla</button>
+              <button type="button" id="btnClearAllPoints" class="btn btn-outline btn-sm" style="color:var(--red);">Limpiar todos</button>
             </div>
           </div>
 
           <div id="pointsListContainer">
             <div class="empty-state">
-              Aún no hay puntos fijados.<br>
-              Explora la carta y pulsa <strong>Fijar Punto</strong> o ingresa coordenadas arriba.
+              No hay puntos fijados todavía.<br />
+              Pulsa <strong>Fijar Punto</strong> o utiliza la pestaña <strong>Ingresar</strong> para añadir estados de proceso.
             </div>
           </div>
         </div>
 
-        <!-- Tarjeta de Balance / Diferencias de Proceso -->
-        <div id="deltaSection" class="form-section" style="display:none;">
+        <!-- Diferencias de proceso Pi → Pj -->
+        <div id="deltaSection" class="form-block" style="display:none;">
           <div class="delta-card">
             <div class="delta-head">
-              <span>Diferencias de Proceso</span>
+              <span>Balance del Proceso</span>
               <div class="delta-selectors">
                 <select id="selDeltaFrom" aria-label="Punto inicial"></select>
                 <span style="color:#94a3b8;font-weight:700;">→</span>
                 <select id="selDeltaTo" aria-label="Punto final"></select>
               </div>
             </div>
+
             <div class="delta-grid">
               <div class="delta-metric">
                 <span class="delta-metric-lbl">ΔT<sub>bs</sub></span>
                 <span id="d_Tbs" class="delta-metric-val mono">—</span>
-                <span class="delta-metric-sub">°C</span>
+                <span class="delta-metric-sub u-temp">°C</span>
               </div>
               <div class="delta-metric">
                 <span class="delta-metric-lbl">ΔH</span>
                 <span id="d_H" class="delta-metric-val mono">—</span>
-                <span id="d_Hg" class="delta-metric-sub mono">g/kg</span>
+                <span id="d_Hsec" class="delta-metric-sub mono">—</span>
               </div>
               <div class="delta-metric">
                 <span class="delta-metric-lbl">Δh</span>
                 <span id="d_h" class="delta-metric-val mono">—</span>
-                <span class="delta-metric-sub">kJ/kg a.s.</span>
+                <span class="delta-metric-sub u-enth">kJ/kg a.s.</span>
+              </div>
+              <div class="delta-metric">
+                <span class="delta-metric-lbl">ΔHR</span>
+                <span id="d_HR" class="delta-metric-val mono">—</span>
+                <span class="delta-metric-sub">% pts</span>
               </div>
             </div>
           </div>
@@ -1420,69 +1555,18 @@
     </aside>
   </main>
 
-  <!-- Toast de Notificación (reemplazo limpio de alert) -->
+  <!-- Toast flotante (reemplazo limpio de alert) -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <!-- Modal de Instrucciones de Instalación PWA -->
-  <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-box">
-      <h2 id="modalTitle">Usar como App Instalable y Offline</h2>
-      <p>Esta carta psicrométrica funciona <strong>100% sin internet</strong> en un solo archivo:</p>
-      <ol>
-        <li><strong>En Android (Chrome / Edge):</strong> Abre esta página (o súbela gratis a GitHub Pages / Netlify Drop), toca el menú <strong>⋮</strong> y selecciona <strong>«Instalar app»</strong> o <strong>«Agregar a pantalla de inicio»</strong>.</li>
-        <li><strong>En iPhone / iPad (Safari):</strong> Toca el botón <strong>Compartir</strong> (cuadro con flecha hacia arriba) y elige <strong>«Agregar a inicio»</strong>.</li>
-        <li><strong>Uso 100% local sin internet:</strong> Guarda este archivo <code>.html</code> en tu teléfono y ábrelo directamente con tu navegador.</li>
-      </ol>
-      <button type="button" id="btnCloseModal" class="btn btn-navy btn-full">Entendido</button>
-    </div>
-  </div>
-
   <!-- =========================================================================
-       MOTOR TERMODINÁMICO, MANIFEST PWA Y GRÁFICA INTERACTIVA EN JS PURO
+       MOTOR TERMODINÁMICO ASHRAE (SI), CAPA DE UNIDADES (SI/IP) Y CANVAS HIDPI
        ========================================================================= -->
   <script>
     (function () {
       'use strict';
 
       // =======================================================================
-      // 1. REGISTRO DINÁMICO DEL MANIFEST PWA Y EVENTO DE INSTALACIÓN
-      // =======================================================================
-      let deferredInstallPrompt = null;
-
-      (function setupPWAManifest() {
-        try {
-          const iconHref = document.getElementById('appIconLink').getAttribute('href');
-          const manifest = {
-            name: 'Carta Psicrométrica',
-            short_name: 'Psicrometría',
-            description: 'Carta psicrométrica interactiva de alta precisión con rangos variables de T y P, 100% offline.',
-            start_url: '.',
-            display: 'standalone',
-            orientation: 'any',
-            background_color: '#f4f6f9',
-            theme_color: '#0f2942',
-            icons: [
-              { src: iconHref, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' }
-            ]
-          };
-          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-          const manifestUrl = URL.createObjectURL(blob);
-          const link = document.createElement('link');
-          link.rel = 'manifest';
-          link.href = manifestUrl;
-          document.head.appendChild(link);
-        } catch (_err) {
-          // Entorno restringido: continuar sin manifest dinámico
-        }
-      })();
-
-      window.addEventListener('beforeinstallprompt', (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-      });
-
-      // =======================================================================
-      // 2. MOTOR TERMODINÁMICO EXACTO (ASHRAE FUNDAMENTALS — HYLAND-WEXLER)
+      // 1. MOTOR TERMODINÁMICO INTERNO EN SI (ASHRAE FUNDAMENTALS — HYLAND-WEXLER)
       // =======================================================================
       const Psicrometria = {
         RA: 0.287042,    // Constante del aire seco [kJ/(kg·K)]
@@ -1491,14 +1575,10 @@
         CP_V: 1.86,      // Calor específico vapor de agua [kJ/(kg·°C)]
         H_FG0: 2501.0,   // Entalpía de vaporización del agua a 0 °C [kJ/kg]
 
-        /**
-         * Presión de vapor de saturación del agua P_sat(T_c) en kPa.
-         * Correlación Hyland-Wexler (ASHRAE) por tramos: hielo (T < 0 °C) y líquido (T >= 0 °C).
-         * Válida de -100 °C a 200 °C.
-         */
+        /** Presión de saturación P_sat(T_c) [kPa] — Hyland-Wexler (-100 a 200 °C) */
         P_sat(T_c) {
           const Tk = T_c + 273.15;
-          if (Tk <= 173.15) return NaN;
+          if (!Number.isFinite(Tk) || Tk < 173.15 || Tk > 473.16) return NaN;
           let lnP;
           if (Tk < 273.15) {
             lnP =
@@ -1521,15 +1601,15 @@
           return Math.exp(lnP) / 1000.0;
         },
 
-        /** Temperatura de ebullición del agua [°C] a presión P_kpa por bisección */
+        /** Temperatura de ebullición del agua [°C] a presión P_kpa por bisección (tol 1e-4 °C) */
         T_ebullicion(P_kpa) {
-          const pMin = this.P_sat(-99.0);
-          const pMax = this.P_sat(199.0);
-          if (P_kpa <= pMin) return -99.0;
-          if (P_kpa >= pMax) return 199.0;
-          let lo = -99.0;
-          let hi = 199.0;
-          for (let i = 0; i < 42; i++) {
+          const pMin = this.P_sat(-99.5);
+          const pMax = this.P_sat(199.5);
+          if (P_kpa <= pMin) return -99.5;
+          if (P_kpa >= pMax) return 199.5;
+          let lo = -99.5;
+          let hi = 199.5;
+          for (let i = 0; i < 48; i++) {
             const mid = 0.5 * (lo + hi);
             if (this.P_sat(mid) < P_kpa) lo = mid;
             else hi = mid;
@@ -1538,30 +1618,30 @@
           return 0.5 * (lo + hi);
         },
 
-        /** Humedad absoluta H [kg_w/kg_as] a partir de Pv y P total [kPa] */
+        /** Humedad absoluta H [kg_w/kg_as] a partir de Pv y P [kPa] */
         H_desde_Pv(Pv_kpa, P_kpa) {
           if (!Number.isFinite(Pv_kpa) || Pv_kpa < 0 || Pv_kpa >= 0.995 * P_kpa) return NaN;
           return (this.EPS * Pv_kpa) / (P_kpa - Pv_kpa);
         },
 
-        /** Humedad de saturación H_sat(T_c, P_kpa) [kg_w/kg_as] */
+        /** Humedad absoluta de saturación H_s [kg_w/kg_as] */
         H_sat(T_c, P_kpa) {
           return this.H_desde_Pv(this.P_sat(T_c), P_kpa);
         },
 
-        /** Presión parcial de vapor Pv [kPa] desde H y P_kpa */
+        /** Presión parcial de vapor Pv [kPa] desde H y P [kPa] */
         Pv_desde_H(H, P_kpa) {
           return (H * P_kpa) / (this.EPS + H);
         },
 
-        /** Temperatura de punto de rocío T_pr [°C] resolviendo P_sat(T_pr) = Pv */
+        /** Punto de rocío T_pr [°C] por bisección (tol 1e-4 °C) */
         T_rocio(Pv_kpa, T_bs) {
-          if (!Number.isFinite(Pv_kpa) || Pv_kpa <= this.P_sat(-99.0)) return NaN;
-          let lo = -99.0;
-          let hi = Math.min(199.0, T_bs + 1.0);
-          if (this.P_sat(hi) < Pv_kpa) hi = 199.0;
+          if (!Number.isFinite(Pv_kpa) || Pv_kpa <= this.P_sat(-99.5)) return NaN;
+          let lo = -99.5;
+          let hi = Math.min(199.5, T_bs + 1.0);
+          if (this.P_sat(hi) < Pv_kpa) hi = 199.5;
           if (this.P_sat(hi) < Pv_kpa) return NaN;
-          for (let i = 0; i < 42; i++) {
+          for (let i = 0; i < 48; i++) {
             const mid = 0.5 * (lo + hi);
             if (this.P_sat(mid) < Pv_kpa) lo = mid;
             else hi = mid;
@@ -1570,7 +1650,7 @@
           return 0.5 * (lo + hi);
         },
 
-        /** Humedad absoluta H [kg_w/kg_as] dada (T_bs, T_bh, P_kpa) — Ecuación ASHRAE */
+        /** Humedad absoluta H [kg_w/kg_as] desde (T_bs, T_bh, P) — Ecuación ASHRAE */
         H_desde_Tbs_Tbh(T_bs, T_bh, P_kpa) {
           const Hs_bh = this.H_sat(T_bh, P_kpa);
           if (!Number.isFinite(Hs_bh)) return NaN;
@@ -1585,7 +1665,7 @@
           }
         },
 
-        /** Temperatura de bulbo húmedo T_bh [°C] por bisección de alta precisión */
+        /** Temperatura de bulbo húmedo T_bh [°C] por bisección (tol 1e-4 °C) */
         T_bh_desde_Tbs_H(T_bs, H, P_kpa, T_pr, tEbCached) {
           const Hs_bs = this.H_sat(T_bs, P_kpa);
           if (Number.isFinite(Hs_bs) && Math.abs(H - Hs_bs) < 1e-8) return T_bs;
@@ -1601,8 +1681,8 @@
           tInf = Math.min(tInf, tSup - 1e-4);
           let fInf = f(tInf);
           let guard = 0;
-          while ((!Number.isFinite(fInf) || fInf > 0) && tInf > -95.0 && guard < 25) {
-            tInf = Math.max(-95.0, tInf - 15.0);
+          while ((!Number.isFinite(fInf) || fInf > 0) && tInf > -98.0 && guard < 25) {
+            tInf = Math.max(-98.0, tInf - 15.0);
             fInf = f(tInf);
             guard++;
           }
@@ -1610,7 +1690,7 @@
 
           let lo = tInf;
           let hi = tSup;
-          for (let i = 0; i < 42; i++) {
+          for (let i = 0; i < 48; i++) {
             const mid = 0.5 * (lo + hi);
             const fm = f(mid);
             if (!Number.isFinite(fm)) return NaN;
@@ -1621,27 +1701,61 @@
           return 0.5 * (lo + hi);
         },
 
-        /** Entalpía específica del aire húmedo [kJ/kg_as] */
+        /** Entalpía específica en SI [kJ/kg a.s.] */
         entalpia(T_bs, H) {
           return this.CP_A * T_bs + H * (this.H_FG0 + this.CP_V * T_bs);
         },
 
-        /** Volumen húmedo específico v_H [m³/kg_as] */
+        /** Humedad absoluta H desde (T_bs [°C], h_SI [kJ/kg a.s.]) */
+        H_desde_Tbs_hSI(T_bs, h_SI) {
+          const den = this.H_FG0 + this.CP_V * T_bs;
+          if (Math.abs(den) < 1e-9) return NaN;
+          return (h_SI - this.CP_A * T_bs) / den;
+        },
+
+        /** Temperatura en la curva de saturación con entalpía igual a h_SI [°C] (para guía isoentálpica) */
+        T_sat_desde_hSI(h_SI, P_kpa, tEbCached) {
+          const tEb = Number.isFinite(tEbCached) ? tEbCached : this.T_ebullicion(P_kpa);
+          const loInit = -98.0;
+          const hiInit = tEb - 0.06;
+          if (hiInit <= loInit) return NaN;
+
+          const hSatAt = (t) => {
+            const hs = this.H_sat(t, P_kpa);
+            return Number.isFinite(hs) ? this.entalpia(t, hs) : NaN;
+          };
+
+          const hLo = hSatAt(loInit);
+          const hHi = hSatAt(hiInit);
+          if (!Number.isFinite(hLo) || !Number.isFinite(hHi)) return NaN;
+          if (h_SI < hLo || h_SI > hHi) return NaN;
+
+          let lo = loInit;
+          let hi = hiInit;
+          for (let i = 0; i < 48; i++) {
+            const mid = 0.5 * (lo + hi);
+            const hm = hSatAt(mid);
+            if (!Number.isFinite(hm)) return NaN;
+            if (hm < h_SI) lo = mid;
+            else hi = mid;
+            if (hi - lo < 1e-4) break;
+          }
+          return 0.5 * (lo + hi);
+        },
+
+        /** Volumen húmedo específico v_H [m³/kg a.s.] */
         volumen_especifico(T_bs, H, P_kpa) {
           return ((this.RA * (T_bs + 273.15)) / P_kpa) * (1.0 + H / this.EPS);
         },
 
-        /** Presión atmosférica estándar ISA [kPa] a partir de la altitud z [m s.n.m.] */
-        presionPorAltitud(z_m) {
-          const factor = 1.0 - 2.25577e-5 * z_m;
-          if (factor <= 0) return NaN;
-          return 101.325 * Math.pow(factor, 5.25588);
+        /** Presión barométrica estándar ISA [kPa] a partir de altitud Z_m [m] */
+        presionPorAltitud(Z_m) {
+          const base = 1.0 - 2.25577e-5 * Z_m;
+          if (base <= 0) return NaN;
+          return 101.325 * Math.pow(base, 5.2559);
         },
 
-        /**
-         * Calcula las 15 propiedades termodinámicas en (T_bs, H, P_kpa).
-         * Retorna null si el punto se encuentra en zona sobresaturada o inválida.
-         */
+        /** Calcula las 15 propiedades en SI para (T_bs, H, P_kpa); null si está sobresaturado */
         calcularEstado(T_bs, H, P_kpa, tEbCached) {
           if (!Number.isFinite(T_bs) || !Number.isFinite(H) || H < -1e-9) return null;
           let Hval = Math.max(0.0, H);
@@ -1656,7 +1770,7 @@
           }
 
           const Pv = this.Pv_desde_H(Hval, P_kpa);
-          if (Pv >= 0.995 * P_kpa) return null;
+          if (!Number.isFinite(Pv) || Pv >= 0.995 * P_kpa) return null;
 
           const HR = P_sat > 0 ? (100.0 * Pv) / P_sat : NaN;
           if (HR > 100.1) return null;
@@ -1666,6 +1780,7 @@
           const T_bh = this.T_bh_desde_Tbs_H(T_bs, Hval, P_kpa, T_pr, tEbCached);
 
           const h = this.entalpia(T_bs, Hval);
+          const T_h_sat = this.T_sat_desde_hSI(h, P_kpa, tEbCached);
           const v_H = this.volumen_especifico(T_bs, Hval, P_kpa);
           const rho_as = 1.0 / v_H;
           const rho_ah = (1.0 + Hval) / v_H;
@@ -1676,8 +1791,8 @@
             T_bs,
             T_bh,
             T_pr,
+            T_h_sat,
             H: Hval,
-            H_g: Hval * 1000.0,
             HR: Math.min(100.0, Math.max(0.0, HR)),
             mu,
             Pv,
@@ -1694,11 +1809,129 @@
       };
 
       // =======================================================================
+      // 2. CAPA DE CONVERSIÓN DE UNIDADES (SI ↔ INGLÉS / ASHRAE IP)
+      // =======================================================================
+      const PSIA_TO_KPA = 6.894757293;
+      const H_IP_OFFSET_SI = 17.884444444; // 1.006 * 32 / 1.8
+      const BTU_LB_TO_KJ_KG = 2.326;
+      const VH_SI_TO_IP = 16.01846337;
+      const M_TO_FT = 3.280839895;
+
+      const Units = {
+        isIP() {
+          return state.unitSystem === 'IP';
+        },
+        labels() {
+          if (this.isIP()) {
+            return {
+              temp: '°F',
+              pres: 'psia',
+              hPrim: 'lb/lb a.s.',
+              hSec: 'gr/lb a.s.',
+              enth: 'BTU/lb a.s.',
+              enthShort: 'BTU',
+              vH: 'ft³/lb a.s.',
+              rho: 'lb/ft³',
+              cs: 'BTU/(lb·°F)',
+              alt: 'ft',
+              axisY: 'Humedad absoluta, H (lb_w / lb_as)',
+              axisX: 'Temperatura de bulbo seco, T_bs (°F)',
+            };
+          }
+          return {
+            temp: '°C',
+            pres: 'kPa',
+            hPrim: 'kg/kg a.s.',
+            hSec: 'g/kg a.s.',
+            enth: 'kJ/kg a.s.',
+            enthShort: 'kJ',
+            vH: 'm³/kg a.s.',
+            rho: 'kg/m³',
+            cs: 'kJ/(kg·°C)',
+            alt: 'm',
+            axisY: 'Humedad absoluta, H (kg_w / kg_as)',
+            axisX: 'Temperatura de bulbo seco, T_bs (°C)',
+          };
+        },
+        // Temperatura
+        tToDisp(tC) {
+          if (!Number.isFinite(tC)) return NaN;
+          return this.isIP() ? 1.8 * tC + 32.0 : tC;
+        },
+        tToSI(tDisp) {
+          if (!Number.isFinite(tDisp)) return NaN;
+          return this.isIP() ? (tDisp - 32.0) / 1.8 : tDisp;
+        },
+        dtToDisp(dtC) {
+          if (!Number.isFinite(dtC)) return NaN;
+          return this.isIP() ? 1.8 * dtC : dtC;
+        },
+        // Presión
+        pToDisp(pKpa) {
+          if (!Number.isFinite(pKpa)) return NaN;
+          return this.isIP() ? pKpa / PSIA_TO_KPA : pKpa;
+        },
+        pToSI(pDisp) {
+          if (!Number.isFinite(pDisp)) return NaN;
+          return this.isIP() ? pDisp * PSIA_TO_KPA : pDisp;
+        },
+        // Humedad secundaria (g/kg en SI, granos/lb en IP)
+        hSecToDisp(H) {
+          if (!Number.isFinite(H)) return NaN;
+          return this.isIP() ? H * 7000.0 : H * 1000.0;
+        },
+        // Entalpía específica (referencia ASHRAE exacta)
+        hToDisp(hSI) {
+          if (!Number.isFinite(hSI)) return NaN;
+          return this.isIP() ? (hSI + H_IP_OFFSET_SI) / BTU_LB_TO_KJ_KG : hSI;
+        },
+        hToSI(hDisp) {
+          if (!Number.isFinite(hDisp)) return NaN;
+          return this.isIP() ? BTU_LB_TO_KJ_KG * hDisp - H_IP_OFFSET_SI : hDisp;
+        },
+        dhToDisp(dhSI) {
+          if (!Number.isFinite(dhSI)) return NaN;
+          return this.isIP() ? dhSI / BTU_LB_TO_KJ_KG : dhSI;
+        },
+        // Volumen húmedo
+        vHToDisp(vHSI) {
+          if (!Number.isFinite(vHSI)) return NaN;
+          return this.isIP() ? vHSI * VH_SI_TO_IP : vHSI;
+        },
+        vHToSI(vHDisp) {
+          if (!Number.isFinite(vHDisp)) return NaN;
+          return this.isIP() ? vHDisp / VH_SI_TO_IP : vHDisp;
+        },
+        // Densidades (consistentes con 1/vH y (1+H)/vH en el sistema activo)
+        rhoAsToDisp(est) {
+          const vh = this.vHToDisp(est.v_H);
+          return Number.isFinite(vh) && vh > 0 ? 1.0 / vh : NaN;
+        },
+        rhoAhToDisp(est) {
+          const vh = this.vHToDisp(est.v_H);
+          return Number.isFinite(vh) && vh > 0 ? (1.0 + est.H) / vh : NaN;
+        },
+        // Calor húmedo
+        csToDisp(csSI) {
+          if (!Number.isFinite(csSI)) return NaN;
+          return this.isIP() ? csSI / (BTU_LB_TO_KJ_KG * 1.8) : csSI;
+        },
+        // Altitud
+        altToDisp(zM) {
+          if (!Number.isFinite(zM)) return NaN;
+          return this.isIP() ? zM * M_TO_FT : zM;
+        },
+        altToSI(zDisp) {
+          if (!Number.isFinite(zDisp)) return NaN;
+          return this.isIP() ? zDisp / M_TO_FT : zDisp;
+        },
+      };
+
+      // =======================================================================
       // 3. UTILIDADES GENERALES
       // =======================================================================
       const $ = (id) => document.getElementById(id);
 
-      /** Incremento limpio (1, 2, 5 × 10^n) para rejillas e isolíneas */
       function pasoBonito(rango, nObjetivo = 8) {
         if (!Number.isFinite(rango) || rango <= 0) return 1.0;
         const bruto = rango / Math.max(1, nObjetivo);
@@ -1712,7 +1945,7 @@
         return norm * Math.pow(10, exp);
       }
 
-      function fmtNum(val, dec = 2) {
+      function fmt(val, dec = 2) {
         return Number.isFinite(val) ? val.toFixed(dec) : '—';
       }
 
@@ -1727,17 +1960,18 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
       }
 
       // =======================================================================
-      // 4. ESTADO GLOBAL DE LA APLICACIÓN
+      // 4. ESTADO GLOBAL (SIEMPRE ALMACENADO EN SI PARA CERO PÉRDIDA DE PRECISIÓN)
       // =======================================================================
       const state = {
-        T_min: 0.0,
-        T_max: 50.0,
-        H_max: 0.035,
-        P_kpa: 101.325,
+        unitSystem: 'SI', // 'SI' | 'IP'
+        T_min: 0.0,       // °C
+        T_max: 50.0,      // °C
+        H_max: 0.035,     // kg_w / kg_as (equiv. lb_w / lb_as)
+        P_kpa: 101.325,   // kPa
         tEb: Psicrometria.T_ebullicion(101.325),
 
         layers: {
@@ -1747,35 +1981,31 @@
           vh: true,
         },
 
-        // Estado actualmente inspeccionado (se conserva al soltar el dedo)
         activeState: null,
         activeOversaturated: false,
 
-        // Puntos fijados P1, P2, ...
         pinnedPoints: [],
         selectedPinnedIdx: -1,
         deltaFromIdx: 0,
         deltaToIdx: 1,
 
-        // Estado de arrastre táctil/mouse
         isPointerDown: false,
       };
 
-      // Inicializar con un punto de referencia claro (25 °C, 50% HR)
-      (function initDefaultPoint() {
+      // Punto inicial precargado de referencia: 25 °C (77 °F), 50% HR, 101.325 kPa
+      (function initReferencePoint() {
         const pv = 0.5 * Psicrometria.P_sat(25.0);
         const H = Psicrometria.H_desde_Pv(pv, state.P_kpa);
         state.activeState = Psicrometria.calcularEstado(25.0, H, state.P_kpa, state.tEb);
       })();
 
       // =======================================================================
-      // 5. MOTOR GRÁFICO CANVAS 2D (HIDPI + CACHÉ ESTÁTICA OFFSCREEN)
+      // 5. MOTOR GRÁFICO CANVAS 2D (HIDPI + OFFSCREEN BUFFER + ISOLÍNEAS EN SI/IP)
       // =======================================================================
       const canvas = $('psychroCanvas');
       const ctx = canvas.getContext('2d');
       const canvasWrapper = $('canvasWrapper');
 
-      // Canvas fuera de pantalla para la carta base (redibujado instantáneo a 60 fps al arrastrar)
       const staticCanvas = document.createElement('canvas');
       const sctx = staticCanvas.getContext('2d');
 
@@ -1785,14 +2015,14 @@
         dpr: 1,
         left: 20,
         right: 76,
-        top: 22,
+        top: 20,
         bottom: 46,
         plotW: 500,
         plotH: 380,
       };
 
-      function toX(T) {
-        return metrics.left + ((T - state.T_min) / (state.T_max - state.T_min)) * metrics.plotW;
+      function toX(T_c) {
+        return metrics.left + ((T_c - state.T_min) / (state.T_max - state.T_min)) * metrics.plotW;
       }
 
       function toY(H) {
@@ -1807,7 +2037,6 @@
         return ((metrics.top + metrics.plotH - py) / metrics.plotH) * state.H_max;
       }
 
-      /** Dibuja una punta de flecha sólida en (x2, y2) desde (x1, y1) */
       function drawArrowHead(c, x1, y1, x2, y2, color, size = 7.5) {
         const ang = Math.atan2(y2 - y1, x2 - x1);
         c.save();
@@ -1821,7 +2050,7 @@
         c.restore();
       }
 
-      /** Renderiza la carta base estática (cuadrícula, saturación, isolíneas y ejes) */
+      /** Dibuja el fondo, rejilla principal/secundaria, saturación, isolíneas y ejes en las unidades activas */
       function renderStaticChart() {
         const rect = canvasWrapper.getBoundingClientRect();
         const cssW = Math.max(280, Math.floor(rect.width));
@@ -1865,29 +2094,34 @@
         const { plotW, plotH } = metrics;
         const plotR = left + plotW;
         const plotB = top + plotH;
-        const Tmin = state.T_min;
-        const Tmax = state.T_max;
+
+        const TminC = state.T_min;
+        const TmaxC = state.T_max;
         const Hmax = state.H_max;
         const P = state.P_kpa;
         const tEb = state.tEb;
+        const uLabels = Units.labels();
 
-        // Precalcular vector de temperaturas y curva de saturación
+        const tMinDisp = Units.tToDisp(TminC);
+        const tMaxDisp = Units.tToDisp(TmaxC);
+        const tEbDisp = Units.tToDisp(tEb);
+
+        // Precalcular curva de saturación
         const N = 260;
-        const tVec = new Array(N + 1);
+        const tVecC = new Array(N + 1);
         const hsVec = new Array(N + 1);
         for (let i = 0; i <= N; i++) {
-          const t = Tmin + (i / N) * (Tmax - Tmin);
-          tVec[i] = t;
-          hsVec[i] = Psicrometria.H_sat(t, P);
+          const tC = TminC + (i / N) * (TmaxC - TminC);
+          tVecC[i] = tC;
+          hsVec[i] = Psicrometria.H_sat(tC, P);
         }
 
-        /** Crea el trazado de la región válida (debajo de saturación 100% HR) */
         function traceValidRegion() {
           sctx.beginPath();
           sctx.moveTo(plotR, plotB);
           sctx.lineTo(left, plotB);
           for (let i = 0; i <= N; i++) {
-            const x = toX(tVec[i]);
+            const x = toX(tVecC[i]);
             const hs = hsVec[i];
             const hClip = Number.isFinite(hs) ? Math.min(hs, Hmax) : Hmax;
             sctx.lineTo(x, toY(hClip));
@@ -1896,68 +2130,77 @@
           sctx.closePath();
         }
 
-        // 1) Fondo sombreado para zona sobresaturada + blanco limpio en zona válida
+        // 1) Fondo sombreado sobresaturado + zona válida blanca
         sctx.save();
         sctx.beginPath();
         sctx.rect(left, top, plotW, plotH);
         sctx.clip();
 
-        sctx.fillStyle = '#f1f5f9';
+        sctx.fillStyle = '#eef2f6';
         sctx.fillRect(left, top, plotW, plotH);
 
         traceValidRegion();
         sctx.fillStyle = '#ffffff';
         sctx.fill();
 
-        // Activar clip exclusivo a la zona válida para la cuadrícula e isolíneas
         traceValidRegion();
         sctx.clip();
 
-        // 2) Cuadrícula de fondo (T_bs vertical y H horizontal)
-        const tStep = pasoBonito(Tmax - Tmin, isCompact ? 6 : 10);
+        // 2) Rejilla principal y secundaria en el sistema de unidades activo
+        const tStepDisp = pasoBonito(tMaxDisp - tMinDisp, isCompact ? 6 : 10);
+        const tMinorDisp = tStepDisp / 2.0;
         const hStep = pasoBonito(Hmax, isCompact ? 6 : 8);
+        const hMinor = hStep / 2.0;
 
-        sctx.strokeStyle = '#e2e8f0';
-        sctx.lineWidth = 0.85;
-        const tStart = Math.ceil(Tmin / tStep) * tStep;
-        for (let t = tStart; t <= Tmax + 1e-6; t += tStep) {
-          const x = toX(t);
+        // Líneas verticales T_bs (secundarias y principales)
+        const tMinorStart = Math.ceil(tMinDisp / tMinorDisp) * tMinorDisp;
+        for (let td = tMinorStart; td <= tMaxDisp + 1e-6; td += tMinorDisp) {
+          const isMajor = Math.abs(Math.round(td / tStepDisp) * tStepDisp - td) < 1e-4;
+          const x = toX(Units.tToSI(td));
           sctx.beginPath();
           sctx.moveTo(x, top);
           sctx.lineTo(x, plotB);
+          sctx.strokeStyle = isMajor ? '#dde3ea' : '#f1f5f9';
+          sctx.lineWidth = isMajor ? 0.95 : 0.65;
           sctx.stroke();
         }
 
-        for (let hVal = hStep; hVal <= Hmax + 1e-9; hVal += hStep) {
-          const y = toY(hVal);
+        // Líneas horizontales H (secundarias y principales)
+        for (let hv = hMinor; hv <= Hmax + 1e-9; hv += hMinor) {
+          const isMajor = Math.abs(Math.round(hv / hStep) * hStep - hv) < 1e-6;
+          const y = toY(hv);
           sctx.beginPath();
           sctx.moveTo(left, y);
           sctx.lineTo(plotR, y);
+          sctx.strokeStyle = isMajor ? '#dde3ea' : '#f1f5f9';
+          sctx.lineWidth = isMajor ? 0.95 : 0.65;
           sctx.stroke();
         }
 
-        // 3) Isolíneas de Volumen Húmedo constante v_H (púrpura punteada)
+        // 3) Isolíneas de Volumen Húmedo v_H constante (pasos limpios en m³/kg o ft³/lb)
         if (state.layers.vh) {
-          const vMin = Psicrometria.volumen_especifico(Tmin, 0, P);
-          const vMax = Psicrometria.volumen_especifico(Tmax, Hmax, P);
-          const vStep = pasoBonito(vMax - vMin, isCompact ? 6 : 8);
-          const vStart = Math.ceil(vMin / vStep) * vStep;
+          const vMinDisp = Units.vHToDisp(Psicrometria.volumen_especifico(TminC, 0, P));
+          const vMaxDisp = Units.vHToDisp(Psicrometria.volumen_especifico(TmaxC, Hmax, P));
+          const vStepDisp = pasoBonito(vMaxDisp - vMinDisp, isCompact ? 6 : 8);
+          const vStartDisp = Math.ceil(vMinDisp / vStepDisp) * vStepDisp;
+          const vDec = vStepDisp < 0.05 ? 2 : vStepDisp < 0.5 ? 2 : 1;
 
           sctx.save();
-          sctx.strokeStyle = 'rgba(124, 58, 237, 0.45)';
-          sctx.lineWidth = 1.0;
+          sctx.strokeStyle = 'rgba(124, 58, 237, 0.42)';
+          sctx.lineWidth = 0.95;
           sctx.setLineDash([2.5, 3.5]);
           sctx.font = '600 9.5px ui-monospace, Consolas, monospace';
           sctx.fillStyle = '#6d28d9';
 
-          for (let vVal = vStart; vVal <= vMax; vVal += vStep) {
+          for (let vDisp = vStartDisp; vDisp <= vMaxDisp + 1e-6; vDisp += vStepDisp) {
+            const vSI = Units.vHToSI(vDisp);
             sctx.beginPath();
             let started = false;
             let lblPos = null;
             for (let i = 0; i <= 80; i++) {
-              const t = Tmin + (i / 80) * (Tmax - Tmin);
-              const H = Psicrometria.EPS * ((vVal * P) / (Psicrometria.RA * (t + 273.15)) - 1.0);
-              const x = toX(t);
+              const tC = TminC + (i / 80) * (TmaxC - TminC);
+              const H = Psicrometria.EPS * ((vSI * P) / (Psicrometria.RA * (tC + 273.15)) - 1.0);
+              const x = toX(tC);
               const y = toY(H);
               if (!started) {
                 sctx.moveTo(x, y);
@@ -1965,9 +2208,9 @@
               } else {
                 sctx.lineTo(x, y);
               }
-              const hsLocal = Psicrometria.H_sat(t, P);
-              const underSat = !Number.isFinite(hsLocal) || H < hsLocal - Hmax * 0.04;
-              if (!lblPos && H >= Hmax * 0.04 && H <= Hmax * 0.28 && underSat && x > left + 14 && x < plotR - 14) {
+              const hsLoc = Psicrometria.H_sat(tC, P);
+              const validY = H >= Hmax * 0.05 && H <= Hmax * 0.25 && (!Number.isFinite(hsLoc) || H < hsLoc - Hmax * 0.04);
+              if (!lblPos && validY && x > left + 16 && x < plotR - 16) {
                 lblPos = { x, y };
               }
             }
@@ -1975,20 +2218,20 @@
             if (lblPos) {
               sctx.save();
               sctx.translate(lblPos.x, lblPos.y);
-              sctx.rotate(-1.22);
-              sctx.fillText(vVal.toFixed(2), 4, -3);
+              sctx.rotate(-1.2);
+              sctx.fillText(vDisp.toFixed(vDec), 4, -3);
               sctx.restore();
             }
           }
           sctx.restore();
         }
 
-        // 4) Isolíneas de Entalpía específica constante h (ámbar trazo-punto)
+        // 4) Isolíneas de Entalpía específica constante h (pasos limpios en kJ/kg o BTU/lb)
         if (state.layers.enth) {
-          const eMin = Psicrometria.entalpia(Tmin, 0);
-          const eMax = Psicrometria.entalpia(Tmax, Hmax);
-          const eStep = pasoBonito(eMax - eMin, isCompact ? 7 : 10);
-          const eStart = Math.ceil(eMin / eStep) * eStep;
+          const eMinDisp = Units.hToDisp(Psicrometria.entalpia(TminC, 0));
+          const eMaxDisp = Units.hToDisp(Psicrometria.entalpia(TmaxC, Hmax));
+          const eStepDisp = pasoBonito(eMaxDisp - eMinDisp, isCompact ? 7 : 10);
+          const eStartDisp = Math.ceil(eMinDisp / eStepDisp) * eStepDisp;
 
           sctx.save();
           sctx.strokeStyle = 'rgba(217, 119, 6, 0.48)';
@@ -1997,52 +2240,62 @@
           sctx.font = '600 9.5px ui-monospace, Consolas, monospace';
           sctx.fillStyle = '#b45309';
 
-          for (let hTarget = eStart; hTarget <= eMax; hTarget += eStep) {
-            const hAtMin = (hTarget - Psicrometria.CP_A * Tmin) / (Psicrometria.H_FG0 + Psicrometria.CP_V * Tmin);
-            const hAtMax = (hTarget - Psicrometria.CP_A * Tmax) / (Psicrometria.H_FG0 + Psicrometria.CP_V * Tmax);
+          for (let hDisp = eStartDisp; hDisp <= eMaxDisp + 1e-6; hDisp += eStepDisp) {
+            const hSI = Units.hToSI(hDisp);
+            const hAtMin = Psicrometria.H_desde_Tbs_hSI(TminC, hSI);
+            const hAtMax = Psicrometria.H_desde_Tbs_hSI(TmaxC, hSI);
             sctx.beginPath();
-            sctx.moveTo(toX(Tmin), toY(hAtMin));
-            sctx.lineTo(toX(Tmax), toY(hAtMax));
+            sctx.moveTo(toX(TminC), toY(hAtMin));
+            sctx.lineTo(toX(TmaxC), toY(hAtMax));
             sctx.stroke();
 
-            // Colocar etiqueta cerca del extremo inferior visible
-            const tZero = hTarget / Psicrometria.CP_A;
-            if (tZero > Tmin + (Tmax - Tmin) * 0.06 && tZero < Tmax - (Tmax - Tmin) * 0.04) {
-              const tLbl = tZero - (Tmax - Tmin) * 0.025;
-              const hLbl = (hTarget - Psicrometria.CP_A * tLbl) / (Psicrometria.H_FG0 + Psicrometria.CP_V * tLbl);
-              const hsLbl = Psicrometria.H_sat(tLbl, P);
-              if (hLbl > 0 && hLbl < Hmax * 0.9 && (!Number.isFinite(hsLbl) || hLbl < hsLbl)) {
-                sctx.fillText(Math.round(hTarget) + ' kJ', toX(tLbl) - 10, toY(hLbl) - 4);
+            // Encontrar punto limpio para la etiqueta cerca de la parte inferior visible de la isoentálpica
+            let lbl = null;
+            for (let i = 50; i >= 0; i--) {
+              const tC = TminC + (i / 50) * (TmaxC - TminC);
+              const H = Psicrometria.H_desde_Tbs_hSI(tC, hSI);
+              const hsLoc = Psicrometria.H_sat(tC, P);
+              if (H >= Hmax * 0.03 && H <= Hmax * 0.88 && (!Number.isFinite(hsLoc) || H < hsLoc - Hmax * 0.03)) {
+                const x = toX(tC);
+                if (x > left + 18 && x < plotR - 34) {
+                  lbl = { x, y: toY(H) };
+                  break;
+                }
               }
+            }
+            if (lbl) {
+              sctx.fillText(Math.round(hDisp) + ' ' + uLabels.enthShort, lbl.x - 10, lbl.y - 4);
             }
           }
           sctx.restore();
         }
 
-        // 5) Isolíneas de Temperatura de Bulbo Húmedo constante T_bh (verde discontinua)
+        // 5) Isolíneas de Temperatura de Bulbo Húmedo constante T_bh (pasos limpios en °C o °F)
         const tbhLabels = [];
         if (state.layers.tbh) {
-          const tbhStep = pasoBonito(Tmax - Tmin, isCompact ? 8 : 12);
-          const tbhStart = Math.floor((Tmin - 20) / tbhStep) * tbhStep;
-          const tbhEnd = Math.min(Tmax, tEb - 0.5);
+          const tbhStepDisp = pasoBonito(tMaxDisp - tMinDisp, isCompact ? 8 : 12);
+          const marginBelow = Units.isIP() ? 36 : 20;
+          const tbhStartDisp = Math.floor((tMinDisp - marginBelow) / tbhStepDisp) * tbhStepDisp;
+          const tbhEndDisp = Math.min(tMaxDisp, tEbDisp - (Units.isIP() ? 1.0 : 0.5));
 
           sctx.save();
           sctx.strokeStyle = 'rgba(5, 150, 105, 0.45)';
           sctx.lineWidth = 0.95;
           sctx.setLineDash([5, 4]);
 
-          for (let tbh = tbhStart; tbh <= tbhEnd + 1e-6; tbh += tbhStep) {
-            if (tbh < -80 || tbh >= tEb - 0.25) continue;
-            const tIni = Math.max(Tmin, tbh);
-            if (tIni >= Tmax) continue;
+          for (let tbhDisp = tbhStartDisp; tbhDisp <= tbhEndDisp + 1e-6; tbhDisp += tbhStepDisp) {
+            const tbhC = Units.tToSI(tbhDisp);
+            if (tbhC < -85 || tbhC >= tEb - 0.25) continue;
+            const tIniC = Math.max(TminC, tbhC);
+            if (tIniC >= TmaxC) continue;
 
             sctx.beginPath();
             let started = false;
             for (let i = 0; i <= 40; i++) {
-              const t = tIni + (i / 40) * (Tmax - tIni);
-              const H = Psicrometria.H_desde_Tbs_Tbh(t, tbh, P);
+              const tC = tIniC + (i / 40) * (TmaxC - tIniC);
+              const H = Psicrometria.H_desde_Tbs_Tbh(tC, tbhC, P);
               if (!Number.isFinite(H)) continue;
-              const x = toX(t);
+              const x = toX(tC);
               const y = toY(H);
               if (!started) {
                 sctx.moveTo(x, y);
@@ -2053,16 +2306,15 @@
             }
             if (started) sctx.stroke();
 
-            // Guardar coordenada sobre curva de saturación para rotular fuera del clip
-            const hsTbh = Psicrometria.H_sat(tbh, P);
-            if (tbh >= Tmin && tbh <= Tmax && Number.isFinite(hsTbh) && hsTbh > 0 && hsTbh <= Hmax * 0.97) {
-              tbhLabels.push({ tbh, x: toX(tbh), y: toY(hsTbh) });
+            const hsTbh = Psicrometria.H_sat(tbhC, P);
+            if (tbhC >= TminC && tbhC <= TmaxC && Number.isFinite(hsTbh) && hsTbh > 0 && hsTbh <= Hmax * 0.97) {
+              tbhLabels.push({ disp: tbhDisp, x: toX(tbhC), y: toY(hsTbh) });
             }
           }
           sctx.restore();
         }
 
-        // 6) Curvas de Humedad Relativa constante HR (10% a 90%, azul técnico)
+        // 6) Curvas de Humedad Relativa HR (10% a 90%)
         if (state.layers.hr) {
           sctx.save();
           for (let hr = 10; hr <= 90; hr += 10) {
@@ -2071,14 +2323,14 @@
             sctx.beginPath();
             let started = false;
             for (let i = 0; i <= N; i++) {
-              const t = tVec[i];
-              const pv = frac * Psicrometria.P_sat(t);
+              const tC = tVecC[i];
+              const pv = frac * Psicrometria.P_sat(tC);
               const H = Psicrometria.H_desde_Pv(pv, P);
               if (!Number.isFinite(H) || H < 0 || H > Hmax * 1.1) {
                 started = false;
                 continue;
               }
-              const x = toX(t);
+              const x = toX(tC);
               const y = toY(H);
               if (!started) {
                 sctx.moveTo(x, y);
@@ -2090,19 +2342,17 @@
                 pts.push({ x, y });
               }
             }
-            const isMajorHR = hr % 20 === 0;
-            sctx.strokeStyle = isMajorHR ? 'rgba(2, 132, 199, 0.62)' : 'rgba(2, 132, 199, 0.34)';
-            sctx.lineWidth = isMajorHR ? 1.15 : 0.85;
+            const isMajor = hr % 20 === 0;
+            sctx.strokeStyle = isMajor ? 'rgba(2, 132, 199, 0.6)' : 'rgba(2, 132, 199, 0.34)';
+            sctx.lineWidth = isMajor ? 1.15 : 0.85;
             sctx.stroke();
 
-            // Etiqueta limpia con fondo blanco semitransparente
-            if (pts.length > 8 && (!isCompact || isMajorHR || hr === 50)) {
-              const idx = Math.floor(pts.length * 0.72);
-              const p = pts[idx];
+            if (pts.length > 8 && (!isCompact || isMajor || hr === 50)) {
+              const p = pts[Math.floor(pts.length * 0.72)];
               const txt = hr + '%';
               sctx.font = '600 9.5px system-ui, sans-serif';
               const tw = sctx.measureText(txt).width;
-              sctx.fillStyle = 'rgba(255, 255, 255, 0.84)';
+              sctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
               sctx.fillRect(p.x - tw / 2 - 2, p.y - 11, tw + 4, 11);
               sctx.fillStyle = '#0369a1';
               sctx.textAlign = 'center';
@@ -2113,10 +2363,10 @@
           sctx.restore();
         }
 
-        // Salir del clip de región válida (dejar solo clip del cuadro del plot)
+        // Quitar clip de zona válida
         sctx.restore();
 
-        // 7) Curva de Saturación (HR = 100%) en azul marino profundo grueso
+        // 7) Curva de Saturación (HR = 100%) y rótulos de T_bh sobre saturación
         sctx.save();
         sctx.beginPath();
         sctx.rect(left, top, plotW, plotH);
@@ -2127,7 +2377,7 @@
         for (let i = 0; i <= N; i++) {
           const hs = hsVec[i];
           if (!Number.isFinite(hs) || hs > Hmax * 1.15) continue;
-          const x = toX(tVec[i]);
+          const x = toX(tVecC[i]);
           const y = toY(hs);
           if (!satStarted) {
             sctx.moveTo(x, y);
@@ -2136,65 +2386,66 @@
             sctx.lineTo(x, y);
           }
         }
-        sctx.strokeStyle = '#0f2942';
+        sctx.strokeStyle = '#0b3c5d';
         sctx.lineWidth = 2.5;
         sctx.stroke();
 
-        // Etiquetas de T_bh sobre la curva de saturación (con anti-solapamiento)
+        // Rótulos de T_bh con anti-solapamiento
         if (tbhLabels.length > 0) {
           sctx.font = '700 9.5px ui-monospace, Consolas, monospace';
-          sctx.fillStyle = '#047857';
           sctx.textAlign = 'right';
           sctx.textBaseline = 'bottom';
-          let lastLx = -999;
-          let lastLy = -999;
+          let lastX = -999;
+          let lastY = -999;
           for (const item of tbhLabels) {
-            if (Math.hypot(item.x - lastLx, item.y - lastLy) < 26) continue;
-            if (item.x < left + 22 || item.y < top + 14) continue;
+            if (Math.hypot(item.x - lastX, item.y - lastY) < 26) continue;
+            if (item.x < left + 24 || item.y < top + 14) continue;
             sctx.beginPath();
             sctx.arc(item.x, item.y, 2.3, 0, Math.PI * 2);
             sctx.fillStyle = '#059669';
             sctx.fill();
             sctx.fillStyle = '#047857';
-            sctx.fillText(Number(item.tbh.toFixed(1)) + '°', item.x - 5, item.y - 3);
-            lastLx = item.x;
-            lastLy = item.y;
+            sctx.fillText(Number(item.disp.toFixed(1)) + '°', item.x - 5, item.y - 3);
+            lastX = item.x;
+            lastY = item.y;
           }
         }
         sctx.restore();
 
-        // 8) Marco y Ejes (Eje X inferior: T_bs | Eje Y derecho: H)
+        // 8) Marco y Ejes (X: T_bs en °C/°F | Y derecho: H en kg/kg o lb/lb)
         sctx.save();
         sctx.strokeStyle = '#94a3b8';
         sctx.lineWidth = 1.2;
         sctx.strokeRect(left, top, plotW, plotH);
 
-        // Eje X: Temperatura de bulbo seco
+        // Eje X
         sctx.fillStyle = '#334155';
         sctx.font = '600 10.5px ui-monospace, Consolas, monospace';
         sctx.textAlign = 'center';
         sctx.textBaseline = 'top';
-        for (let t = tStart; t <= Tmax + 1e-6; t += tStep) {
-          const x = toX(t);
+        const tMajorStart = Math.ceil(tMinDisp / tStepDisp) * tStepDisp;
+        for (let td = tMajorStart; td <= tMaxDisp + 1e-6; td += tStepDisp) {
+          const x = toX(Units.tToSI(td));
+          if (x < left - 1 || x > plotR + 1) continue;
           sctx.beginPath();
           sctx.moveTo(x, plotB);
           sctx.lineTo(x, plotB + 5);
           sctx.strokeStyle = '#64748b';
           sctx.stroke();
-          sctx.fillText(Number(t.toFixed(1)) + '°', x, plotB + 7);
+          sctx.fillText(Number(td.toFixed(1)) + '°', x, plotB + 7);
         }
 
         sctx.font = '700 11.5px system-ui, sans-serif';
-        sctx.fillStyle = '#0f2942';
-        sctx.fillText('Temperatura de bulbo seco, T_bs (°C)', left + plotW / 2, plotB + (isCompact ? 24 : 27));
+        sctx.fillStyle = '#0b3c5d';
+        sctx.fillText(uLabels.axisX, left + plotW / 2, plotB + (isCompact ? 24 : 27));
 
-        // Eje Y derecho: Humedad absoluta H (kg_w / kg_as)
+        // Eje Y derecho
         const hDec = hStep < 0.001 ? 4 : hStep < 0.01 ? 3 : 2;
         sctx.textAlign = 'left';
         sctx.textBaseline = 'middle';
         sctx.font = '600 10.5px ui-monospace, Consolas, monospace';
-        for (let hVal = 0; hVal <= Hmax + 1e-9; hVal += hStep) {
-          const y = toY(hVal);
+        for (let hv = 0; hv <= Hmax + 1e-9; hv += hStep) {
+          const y = toY(hv);
           if (y < top - 2 || y > plotB + 2) continue;
           sctx.beginPath();
           sctx.moveTo(plotR, y);
@@ -2202,20 +2453,19 @@
           sctx.strokeStyle = '#64748b';
           sctx.stroke();
           sctx.fillStyle = '#334155';
-          sctx.fillText(hVal.toFixed(hDec), plotR + 8, y);
+          sctx.fillText(hv.toFixed(hDec), plotR + 8, y);
         }
 
-        // Título vertical del Eje Y derecho
         sctx.save();
         sctx.translate(cssW - 11, top + plotH / 2);
         sctx.rotate(-Math.PI / 2);
         sctx.font = '700 11px system-ui, sans-serif';
-        sctx.fillStyle = '#0f2942';
+        sctx.fillStyle = '#0b3c5d';
         sctx.textAlign = 'center';
-        sctx.fillText('Humedad absoluta, H (kg_w / kg_as)', 0, 0);
+        sctx.fillText(uLabels.axisY, 0, 0);
         sctx.restore();
 
-        // Etiqueta discreta de saturación en esquina superior izquierda si cabe
+        // Etiqueta superior izquierda
         sctx.font = '700 10px system-ui, sans-serif';
         sctx.fillStyle = '#475569';
         sctx.textAlign = 'left';
@@ -2224,13 +2474,12 @@
         sctx.restore();
       }
 
-      /** Dibuja la capa dinámica sobre la caché estática: puntos fijados, flechas y 4 guías activas */
+      /** Dibuja la capa dinámica sobre la caché offscreen: puntos fijados + 5 guías de lectura */
       function renderDynamicOverlay() {
         const { dpr, left, top, plotW, plotH } = metrics;
         const plotR = left + plotW;
         const plotB = top + plotH;
 
-        // Volcado instantáneo de la carta base desde offscreen
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.drawImage(staticCanvas, 0, 0);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -2240,7 +2489,7 @@
         ctx.rect(left, top, plotW, plotH);
         ctx.clip();
 
-        // 1) Dibujar trayectoria y marcadores de puntos fijados (P1, P2, ...)
+        // 1) Puntos fijados P1, P2... y flechas de proceso
         const pts = state.pinnedPoints;
         for (let i = 1; i < pts.length; i++) {
           const a = pts[i - 1];
@@ -2283,14 +2532,14 @@
           ctx.lineWidth = 2;
           ctx.stroke();
 
-          // Etiqueta P1, P2...
           const tag = 'P' + (idx + 1);
           ctx.font = '700 10.5px system-ui, sans-serif';
           const tw = ctx.measureText(tag).width;
           const bx = Math.min(plotR - tw - 14, x + 8);
           const by = Math.max(top + 4, y - 22);
           ctx.beginPath();
-          ctx.roundRect(bx, by, tw + 10, 17, 5);
+          if (ctx.roundRect) ctx.roundRect(bx, by, tw + 10, 17, 5);
+          else ctx.rect(bx, by, tw + 10, 17);
           ctx.fillStyle = isSel ? '#dc2626' : '#fff5f5';
           ctx.fill();
           ctx.strokeStyle = '#dc2626';
@@ -2302,13 +2551,13 @@
           ctx.fillText(tag, bx + (tw + 10) / 2, by + 9);
         });
 
-        // 2) Dibujar las 4 guías psicrométricas del punto activo
+        // 2) Las 5 guías visuales de lectura desde el punto activo
         const est = state.activeState;
         if (est && !state.activeOversaturated) {
           const px = toX(est.T_bs);
           const py = toY(est.H);
 
-          // Guía 1: Vertical roja discontinua hacia eje T_bs
+          // Guía 1 y 2: Vertical roja (T_bs) y Horizontal roja hacia la derecha (H)
           ctx.save();
           ctx.strokeStyle = '#dc2626';
           ctx.lineWidth = 1.4;
@@ -2316,16 +2565,12 @@
           ctx.beginPath();
           ctx.moveTo(px, plotB);
           ctx.lineTo(px, py);
-          ctx.stroke();
-
-          // Guía 2: Horizontal roja discontinua hacia eje derecho H
-          ctx.beginPath();
           ctx.moveTo(px, py);
           ctx.lineTo(plotR, py);
           ctx.stroke();
           ctx.restore();
 
-          // Guía 3: Horizontal punteada azul hacia izquierda (Punto de Rocío T_pr)
+          // Guía 3: Horizontal punteada azul hacia saturación (T_pr)
           if (Number.isFinite(est.T_pr)) {
             const xPr = toX(est.T_pr);
             ctx.save();
@@ -2336,11 +2581,9 @@
             ctx.moveTo(xPr, py);
             ctx.lineTo(px, py);
             ctx.stroke();
-
-            // Punto azul en saturación (T_pr)
             ctx.setLineDash([]);
             ctx.beginPath();
-            ctx.arc(xPr, py, 4.2, 0, Math.PI * 2);
+            ctx.arc(xPr, py, 4.0, 0, Math.PI * 2);
             ctx.fillStyle = '#0284c7';
             ctx.fill();
             ctx.strokeStyle = '#ffffff';
@@ -2349,7 +2592,37 @@
             ctx.restore();
           }
 
-          // Guía 4: Diagonal punteada verde hacia arriba-izquierda (Bulbo Húmedo T_bh)
+          // Guía 5: Diagonal punteada ámbar/naranja siguiendo la isoentálpica h constante hasta saturación
+          if (Number.isFinite(est.T_h_sat)) {
+            const hsH = Psicrometria.H_sat(est.T_h_sat, state.P_kpa);
+            if (Number.isFinite(hsH)) {
+              const xH = toX(est.T_h_sat);
+              const yH = toY(hsH);
+              ctx.save();
+              ctx.strokeStyle = '#d97706';
+              ctx.lineWidth = 1.85;
+              ctx.setLineDash([2, 3]);
+              ctx.beginPath();
+              ctx.moveTo(xH, yH);
+              for (let k = 1; k <= 12; k++) {
+                const tk = est.T_h_sat + (k / 12) * (est.T_bs - est.T_h_sat);
+                const hk = Psicrometria.H_desde_Tbs_hSI(tk, est.h);
+                if (Number.isFinite(hk)) ctx.lineTo(toX(tk), toY(hk));
+              }
+              ctx.stroke();
+              ctx.setLineDash([]);
+              ctx.beginPath();
+              ctx.arc(xH, yH, 4.0, 0, Math.PI * 2);
+              ctx.fillStyle = '#d97706';
+              ctx.fill();
+              ctx.strokeStyle = '#ffffff';
+              ctx.lineWidth = 1.5;
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+
+          // Guía 4: Diagonal punteada verde siguiendo T_bh constante hasta saturación
           if (Number.isFinite(est.T_bh)) {
             const hsBh = Psicrometria.H_sat(est.T_bh, state.P_kpa);
             if (Number.isFinite(hsBh)) {
@@ -2358,7 +2631,7 @@
               ctx.save();
               ctx.strokeStyle = '#059669';
               ctx.lineWidth = 1.6;
-              ctx.setLineDash([3, 3]);
+              ctx.setLineDash([4, 3]);
               ctx.beginPath();
               ctx.moveTo(xBh, yBh);
               for (let k = 1; k <= 12; k++) {
@@ -2367,11 +2640,9 @@
                 if (Number.isFinite(hk)) ctx.lineTo(toX(tk), toY(hk));
               }
               ctx.stroke();
-
-              // Punto verde en saturación (T_bh)
               ctx.setLineDash([]);
               ctx.beginPath();
-              ctx.arc(xBh, yBh, 4.2, 0, Math.PI * 2);
+              ctx.arc(xBh, yBh, 4.0, 0, Math.PI * 2);
               ctx.fillStyle = '#059669';
               ctx.fill();
               ctx.strokeStyle = '#ffffff';
@@ -2381,7 +2652,7 @@
             }
           }
 
-          // Marcador principal del punto activo
+          // Mira principal del punto activo
           ctx.beginPath();
           ctx.arc(px, py, 10, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(220, 38, 38, 0.16)';
@@ -2405,60 +2676,329 @@
       }
 
       // =======================================================================
-      // 6. ACTUALIZACIÓN DE INTERFAZ (HUD, 15 PROPIEDADES, PUNTOS Y DELTAS)
+      // 6. SINCRONIZACIÓN DE UNIDADES Y ACTUALIZACIÓN DE INTERFAZ
       // =======================================================================
+      function syncUnitLabelsUI() {
+        const L = Units.labels();
+        const isIP = Units.isIP();
+
+        // Selector segmentado superior
+        $('btnUnitSI').classList.toggle('active', !isIP);
+        $('btnUnitIP').classList.toggle('active', isIP);
+
+        // Etiquetas de unidades repetidas por clase
+        document.querySelectorAll('.u-temp').forEach((el) => (el.textContent = L.temp));
+        document.querySelectorAll('.u-pres').forEach((el) => (el.textContent = L.pres));
+        document.querySelectorAll('.u-hprim').forEach((el) => (el.textContent = L.hPrim));
+        document.querySelectorAll('.u-hsec').forEach((el) => (el.textContent = L.hSec));
+        document.querySelectorAll('.u-enth').forEach((el) => (el.textContent = L.enth));
+        document.querySelectorAll('.u-vh').forEach((el) => (el.textContent = L.vH));
+        document.querySelectorAll('.u-rho').forEach((el) => (el.textContent = L.rho));
+        document.querySelectorAll('.u-cs').forEach((el) => (el.textContent = L.cs));
+        document.querySelectorAll('.u-alt').forEach((el) => (el.textContent = L.alt));
+
+        // Nota de estado de referencia ASHRAE IP
+        $('ipRefNote').classList.toggle('visible', isIP);
+
+        // Atajos de presión en la pestaña Rangos y P
+        $('presetSea').querySelector('.p-val').textContent = isIP ? '14.696 psia' : '101.325 kPa';
+        $('presetGdl').querySelector('.p-val').textContent = isIP ? '12.256 psia' : '84.500 kPa';
+        $('presetCdmx').querySelector('.p-val').textContent = isIP ? '11.197 psia' : '77.200 kPa';
+        $('lblAltGdl').textContent = isIP ? '~5085 ft' : '~1550 m';
+        $('lblAltCdmx').textContent = isIP ? '~7350 ft' : '~2240 m';
+        $('inAltitude').placeholder = isIP ? 'Ej. 5085' : 'Ej. 1550';
+
+        // Presión superior e inputs de rango reflejando el estado interno SI convertido
+        $('topPressureVal').textContent = Units.pToDisp(state.P_kpa).toFixed(3);
+        $('topPressureUnit').textContent = L.pres;
+        $('inTmin').value = Number(Units.tToDisp(state.T_min).toFixed(2));
+        $('inTmax').value = Number(Units.tToDisp(state.T_max).toFixed(2));
+        $('inHmax').value = Number(state.H_max.toFixed(4));
+        $('inPressure').value = Number(Units.pToDisp(state.P_kpa).toFixed(3));
+        $('inPressure').step = isIP ? '0.05' : '0.1';
+
+        syncInputModeLabels(false);
+        updateDynamicInputHint();
+      }
+
+      /** Actualiza HUD (6 lecturas) y las 15 propiedades en la pestaña Propiedades */
       function updatePropertiesUI(est, statusLabel, isWarn = false) {
-        const dot = $('hudStatusDot');
-        dot.classList.toggle('warn', isWarn);
+        const L = Units.labels();
+        $('hudStatusDot').classList.toggle('warn', isWarn);
         $('hudStatusText').textContent = statusLabel;
-        $('hudBoilInfo').textContent = `T_eb ≈ ${state.tEb.toFixed(1)} °C`;
-        $('topPressureVal').textContent = state.P_kpa.toFixed(3);
+        $('hudBoilInfo').textContent = `T_eb ≈ ${Units.tToDisp(state.tEb).toFixed(1)} ${L.temp}`;
+        $('topPressureVal').textContent = Units.pToDisp(state.P_kpa).toFixed(3);
+        $('topPressureUnit').textContent = L.pres;
 
         if (!est) {
-          ['hudTbs', 'hudTbh', 'hudTpr', 'hudHg', 'hudHr'].forEach((id) => ($(id).textContent = '—'));
+          ['hudTbs', 'hudTbh', 'hudTpr', 'hudH', 'hudHr', 'hudEnth'].forEach((id) => ($(id).textContent = '—'));
           return;
         }
 
-        // HUD superior (5 lecturas clave)
-        $('hudTbs').textContent = fmtNum(est.T_bs, 2);
-        $('hudTbh').textContent = fmtNum(est.T_bh, 2);
-        $('hudTpr').textContent = fmtNum(est.T_pr, 2);
-        $('hudHg').textContent = fmtNum(est.H_g, 2);
-        $('hudHr').textContent = Number.isFinite(est.HR) ? est.HR.toFixed(1) + '%' : '—';
+        const tbsD = Units.tToDisp(est.T_bs);
+        const tbhD = Units.tToDisp(est.T_bh);
+        const tprD = Units.tToDisp(est.T_pr);
+        const hD = Units.hToDisp(est.h);
+        const hSecD = Units.hSecToDisp(est.H);
+        const pvD = Units.pToDisp(est.Pv);
+        const psatD = Units.pToDisp(est.P_sat);
+        const vHD = Units.vHToDisp(est.v_H);
+        const rhoAsD = Units.rhoAsToDisp(est);
+        const rhoAhD = Units.rhoAhToDisp(est);
+        const csD = Units.csToDisp(est.c_s);
 
-        // 15 Propiedades en la pestaña "Propiedades"
-        const map = {
-          p_T_bs: fmtNum(est.T_bs, 2),
-          p_T_bh: fmtNum(est.T_bh, 2),
-          p_T_pr: fmtNum(est.T_pr, 2),
-          p_H: fmtNum(est.H, 5),
-          p_H_g: fmtNum(est.H_g, 2),
-          p_HR: fmtNum(est.HR, 2),
-          p_mu: fmtNum(est.mu, 2),
-          p_Pv: fmtNum(est.Pv, 4),
-          p_P_sat: fmtNum(est.P_sat, 4),
-          p_y_w: fmtNum(est.y_w, 5),
-          p_h: fmtNum(est.h, 2),
-          p_v_H: fmtNum(est.v_H, 4),
-          p_rho_as: fmtNum(est.rho_as, 4),
-          p_rho_ah: fmtNum(est.rho_ah, 4),
-          p_c_s: fmtNum(est.c_s, 4),
-        };
-        for (const [id, text] of Object.entries(map)) {
-          $(id).textContent = text;
+        // 6 lecturas en el HUD superior
+        $('hudTbs').textContent = fmt(tbsD, 2);
+        $('hudTbh').textContent = fmt(tbhD, 2);
+        $('hudTpr').textContent = fmt(tprD, 2);
+        $('hudH').textContent = fmt(est.H, 5);
+        $('hudHr').textContent = Number.isFinite(est.HR) ? est.HR.toFixed(1) + '%' : '—';
+        $('hudEnth').textContent = fmt(hD, 2);
+
+        // 15 propiedades en la pestaña Propiedades
+        const isIP = Units.isIP();
+        $('p_T_bs').textContent = fmt(tbsD, 2);
+        $('p_T_bh').textContent = fmt(tbhD, 2);
+        $('p_T_pr').textContent = fmt(tprD, 2);
+        $('p_H').textContent = fmt(est.H, 5);
+        $('p_H_sec').textContent = fmt(hSecD, 2);
+        $('p_HR').textContent = fmt(est.HR, 2);
+        $('p_mu').textContent = fmt(est.mu, 2);
+        $('p_Pv').textContent = fmt(pvD, 4);
+        $('p_P_sat').textContent = fmt(psatD, 4);
+        $('p_y_w').textContent = fmt(est.y_w, 5);
+        $('p_h').textContent = fmt(hD, 2);
+        $('p_v_H').textContent = fmt(vHD, isIP ? 3 : 4);
+        $('p_rho_as').textContent = fmt(rhoAsD, 4);
+        $('p_rho_ah').textContent = fmt(rhoAhD, 4);
+        $('p_c_s').textContent = fmt(csD, 4);
+      }
+
+      /** Actualiza etiquetas de los inputs de la pestaña Ingresar */
+      function syncInputModeLabels(resetDefaults = true) {
+        const mode = $('selInputMode').value;
+        const L = Units.labels();
+        const isIP = Units.isIP();
+
+        $('lblInV1').innerHTML = `T<sub>bs</sub> (${L.temp})`;
+        const lbl2 = $('lblInV2');
+        const in1 = $('inManV1');
+        const in2 = $('inManV2');
+
+        if (resetDefaults) {
+          // Usar el punto activo actual como referencia inicial amigable
+          const ref = state.activeState;
+          if (ref) {
+            in1.value = Units.tToDisp(ref.T_bs).toFixed(1);
+            if (mode === 'tbh') {
+              in2.value = Number.isFinite(ref.T_bh) ? Units.tToDisp(ref.T_bh).toFixed(1) : (isIP ? '64.0' : '18.0');
+            } else if (mode === 'hr') {
+              in2.value = ref.HR.toFixed(1);
+            } else if (mode === 'h') {
+              in2.value = ref.H.toFixed(5);
+            } else {
+              in2.value = Units.hToDisp(ref.h).toFixed(2);
+            }
+          }
+        }
+
+        if (mode === 'tbh') {
+          lbl2.innerHTML = `T<sub>bh</sub> (${L.temp})`;
+          in2.step = '0.1';
+        } else if (mode === 'hr') {
+          lbl2.textContent = 'HR (%)';
+          in2.step = '1';
+        } else if (mode === 'h') {
+          lbl2.textContent = `H (${L.hPrim})`;
+          in2.step = '0.0005';
+        } else {
+          lbl2.textContent = `Entalpía h (${L.enth})`;
+          in2.step = isIP ? '0.2' : '0.5';
+        }
+
+        $('inputErrorBox').classList.remove('visible');
+        updateDynamicInputHint();
+      }
+
+      /** Muestra en tiempo real el rango físico válido para T_bs ingresada (destacado para modo T_bs, h) */
+      function updateDynamicInputHint() {
+        const box = $('inputRangeHint');
+        const mode = $('selInputMode').value;
+        const L = Units.labels();
+        const tDisp = parseFloat($('inManV1').value);
+
+        if (!Number.isFinite(tDisp)) {
+          box.innerHTML = `Ingresa una temperatura T<sub>bs</sub> en ${L.temp} para ver el rango físico válido.`;
+          return;
+        }
+
+        const tC = Units.tToSI(tDisp);
+        if (tC < -95 || tC > 195) {
+          box.innerHTML = `T<sub>bs</sub> fuera del rango de la correlación Hyland-Wexler (${Units.tToDisp(-95).toFixed(0)} a ${Units.tToDisp(195).toFixed(0)} ${L.temp}).`;
+          return;
+        }
+
+        const hs = Psicrometria.H_sat(tC, state.P_kpa);
+        const aboveBoil = !Number.isFinite(hs);
+
+        if (mode === 'enth') {
+          const hDrySI = Psicrometria.entalpia(tC, 0.0);
+          const hDryDisp = Units.hToDisp(hDrySI);
+          if (aboveBoil) {
+            box.innerHTML = `<strong>Rango válido de h a ${tDisp.toFixed(1)} ${L.temp}:</strong> desde <span class="mono"><strong>${hDryDisp.toFixed(2)} ${L.enth}</strong></span> (aire seco, H = 0). A esta T ≥ T<sub>eb</sub> no hay límite de condensación.`;
+          } else {
+            const hSatSI = Psicrometria.entalpia(tC, hs);
+            const hSatDisp = Units.hToDisp(hSatSI);
+            box.innerHTML = `<strong>Rango válido de h a ${tDisp.toFixed(1)} ${L.temp}:</strong> desde <span class="mono"><strong>${hDryDisp.toFixed(2)}</strong></span> (aire seco, H=0) hasta <span class="mono"><strong>${hSatDisp.toFixed(2)} ${L.enth}</strong></span> (saturación, 100% HR).`;
+          }
+        } else if (mode === 'tbh') {
+          const tMaxTbh = Math.min(tC, state.tEb - 0.05);
+          const tMinTbh = Psicrometria.T_bh_desde_Tbs_H(tC, 0.0, state.P_kpa, NaN, state.tEb);
+          const minTxt = Number.isFinite(tMinTbh) ? Units.tToDisp(tMinTbh).toFixed(2) : '—';
+          const maxTxt = Units.tToDisp(tMaxTbh).toFixed(2);
+          box.innerHTML = `<strong>Rango válido de T<sub>bh</sub> a ${tDisp.toFixed(1)} ${L.temp}:</strong> de <span class="mono"><strong>${minTxt}</strong></span> (H=0) a <span class="mono"><strong>${maxTxt} ${L.temp}</strong></span> (saturación).`;
+        } else if (mode === 'hr') {
+          if (aboveBoil) {
+            const hrMax = (0.995 * state.P_kpa / Psicrometria.P_sat(tC)) * 100.0;
+            box.innerHTML = `<strong>Rango válido de HR a ${tDisp.toFixed(1)} ${L.temp}:</strong> de <span class="mono">0%</span> a <span class="mono"><strong>${Math.min(100, hrMax).toFixed(1)}%</strong></span> (límite P<sub>v</sub> &lt; P).`;
+          } else {
+            box.innerHTML = `<strong>Rango válido de HR a ${tDisp.toFixed(1)} ${L.temp}:</strong> de <span class="mono"><strong>0%</strong></span> (aire seco) a <span class="mono"><strong>100%</strong></span> (saturación).`;
+          }
+        } else {
+          if (aboveBoil) {
+            box.innerHTML = `<strong>Rango válido de H a ${tDisp.toFixed(1)} ${L.temp}:</strong> <span class="mono"><strong>H ≥ 0 ${L.hPrim}</strong></span> (T ≥ T<sub>eb</sub>).`;
+          } else {
+            box.innerHTML = `<strong>Rango válido de H a ${tDisp.toFixed(1)} ${L.temp}:</strong> de <span class="mono"><strong>0</strong></span> a <span class="mono"><strong>${hs.toFixed(5)} ${L.hPrim}</strong></span> (${Units.hSecToDisp(hs).toFixed(1)} ${L.hSec}).`;
+          }
         }
       }
 
-      function renderPinnedPointsUI() {
-        const pts = state.pinnedPoints;
-        $('tabPointsBadge').textContent = pts.length;
-        const container = $('pointsListContainer');
+      /** Evalúa los inputs de la pestaña Ingresar; devuelve estado SI o muestra error claro */
+      function evaluateManualInputs() {
+        const errBox = $('inputErrorBox');
+        errBox.classList.remove('visible');
 
+        const mode = $('selInputMode').value;
+        const L = Units.labels();
+        const v1 = parseFloat($('inManV1').value);
+        const v2 = parseFloat($('inManV2').value);
+
+        if (!Number.isFinite(v1) || !Number.isFinite(v2)) {
+          errBox.textContent = 'Ingresa ambos valores numéricos para calcular el estado.';
+          errBox.classList.add('visible');
+          return null;
+        }
+
+        const tC = Units.tToSI(v1);
+        if (tC < -95 || tC > 195) {
+          errBox.textContent = `T_bs debe estar entre ${Units.tToDisp(-95).toFixed(0)} y ${Units.tToDisp(195).toFixed(0)} ${L.temp}.`;
+          errBox.classList.add('visible');
+          return null;
+        }
+
+        let H = NaN;
+        const hs = Psicrometria.H_sat(tC, state.P_kpa);
+
+        if (mode === 'tbh') {
+          const tbhC = Units.tToSI(v2);
+          if (tbhC > tC + 1e-6) {
+            errBox.textContent = `Físicamente T_bh (${v2.toFixed(2)} ${L.temp}) no puede ser mayor que T_bs (${v1.toFixed(2)} ${L.temp}).`;
+            errBox.classList.add('visible');
+            return null;
+          }
+          if (tbhC >= state.tEb - 0.05) {
+            errBox.textContent = `T_bh debe ser inferior a la temperatura de ebullición (${Units.tToDisp(state.tEb).toFixed(1)} ${L.temp}) a la presión actual.`;
+            errBox.classList.add('visible');
+            return null;
+          }
+          H = Psicrometria.H_desde_Tbs_Tbh(tC, tbhC, state.P_kpa);
+          if (!Number.isFinite(H) || H < -1e-7) {
+            errBox.textContent = 'Esa combinación (T_bs, T_bh) resulta en humedad negativa (H < 0) a la presión actual.';
+            errBox.classList.add('visible');
+            return null;
+          }
+        } else if (mode === 'hr') {
+          if (v2 < 0 || v2 > 100) {
+            errBox.textContent = 'La humedad relativa (HR) debe estar entre 0 % y 100 %.';
+            errBox.classList.add('visible');
+            return null;
+          }
+          const pv = (v2 / 100.0) * Psicrometria.P_sat(tC);
+          if (pv >= 0.995 * state.P_kpa) {
+            errBox.textContent = 'La presión parcial de vapor supera la presión total P del sistema.';
+            errBox.classList.add('visible');
+            return null;
+          }
+          H = Psicrometria.H_desde_Pv(pv, state.P_kpa);
+        } else if (mode === 'h') {
+          if (v2 < 0) {
+            errBox.textContent = 'La humedad absoluta H no puede ser negativa.';
+            errBox.classList.add('visible');
+            return null;
+          }
+          if (Number.isFinite(hs) && v2 > hs * 1.0005) {
+            errBox.textContent = `Zona sobresaturada: a ${v1.toFixed(1)} ${L.temp}, la humedad máxima de saturación es H_s = ${hs.toFixed(5)} ${L.hPrim}.`;
+            errBox.classList.add('visible');
+            return null;
+          }
+          H = v2;
+        } else if (mode === 'enth') {
+          const hSI = Units.hToSI(v2);
+          const hDrySI = Psicrometria.entalpia(tC, 0.0);
+          const hDryDisp = Units.hToDisp(hDrySI);
+          const hSatSI = Number.isFinite(hs) ? Psicrometria.entalpia(tC, hs) : Infinity;
+          const hSatDisp = Number.isFinite(hSatSI) ? Units.hToDisp(hSatSI) : Infinity;
+
+          if (hSI < hDrySI - 1e-4) {
+            const rangeTxt = Number.isFinite(hSatDisp)
+              ? `${hDryDisp.toFixed(2)} a ${hSatDisp.toFixed(2)} ${L.enth}`
+              : `≥ ${hDryDisp.toFixed(2)} ${L.enth}`;
+            errBox.textContent = `Falta entalpía (menor que aire seco, H < 0). Rango válido a ${v1.toFixed(1)} ${L.temp}: ${rangeTxt}.`;
+            errBox.classList.add('visible');
+            return null;
+          }
+          if (Number.isFinite(hSatSI) && hSI > hSatSI + 1e-3) {
+            errBox.textContent = `Sobra entalpía (zona sobresaturada, HR > 100%). Rango válido a ${v1.toFixed(1)} ${L.temp}: ${hDryDisp.toFixed(2)} a ${hSatDisp.toFixed(2)} ${L.enth}.`;
+            errBox.classList.add('visible');
+            return null;
+          }
+          H = Psicrometria.H_desde_Tbs_hSI(tC, hSI);
+          if (H < 0 && H > -1e-6) H = 0;
+        }
+
+        const est = Psicrometria.calcularEstado(tC, H, state.P_kpa, state.tEb);
+        if (!est) {
+          errBox.textContent = 'El estado ingresado queda fuera de la zona física válida a esta presión.';
+          errBox.classList.add('visible');
+          return null;
+        }
+
+        // Auto-expandir los límites de la carta si el punto queda fuera del recuadro actual
+        let expanded = false;
+        if (tC < state.T_min) { state.T_min = Math.floor(tC - 5); expanded = true; }
+        if (tC > state.T_max) { state.T_max = Math.ceil(tC + 5); expanded = true; }
+        if (est.H > state.H_max) { state.H_max = Number((est.H * 1.2).toFixed(4)); expanded = true; }
+        if (expanded) {
+          syncUnitLabelsUI();
+          renderStaticChart();
+        }
+
+        return est;
+      }
+
+      /** Renderiza la lista de puntos fijados y la tarjeta de balance de proceso */
+      function renderProcessUI() {
+        const pts = state.pinnedPoints;
+        const L = Units.labels();
+        $('tabPointsBadge').textContent = pts.length;
+        $('btnPinFromInput').textContent = `Fijar punto (P${pts.length + 1})`;
+
+        const container = $('pointsListContainer');
         if (pts.length === 0) {
           container.innerHTML = `
             <div class="empty-state">
-              Aún no hay puntos fijados.<br>
-              Explora la carta y pulsa <strong>Fijar Punto</strong> o ingresa coordenadas arriba.
+              No hay puntos fijados todavía.<br />
+              Pulsa <strong>Fijar Punto</strong> o utiliza la pestaña <strong>Ingresar</strong> para añadir estados de proceso.
             </div>
           `;
           $('deltaSection').style.display = 'none';
@@ -2468,12 +3008,15 @@
         container.innerHTML = `<div class="points-list">${pts
           .map((pt, i) => {
             const selCls = i === state.selectedPinnedIdx ? 'selected' : '';
+            const tStr = fmt(Units.tToDisp(pt.T_bs), 1);
+            const tbhStr = fmt(Units.tToDisp(pt.T_bh), 1);
+            const hStr = fmt(Units.hToDisp(pt.h), 2);
             return `
               <div class="point-item ${selCls}" data-pidx="${i}">
                 <span class="point-tag">P${i + 1}</span>
                 <div class="point-info">
-                  <div class="point-main mono">T<sub>bs</sub> ${pt.T_bs.toFixed(1)}°C · T<sub>bh</sub> ${fmtNum(pt.T_bh, 1)}°C</div>
-                  <div class="point-sub mono">H = ${pt.H.toFixed(5)} kg/kg (${pt.H_g.toFixed(2)} g/kg) · HR ${pt.HR.toFixed(1)}%</div>
+                  <div class="point-main mono">T<sub>bs</sub> ${tStr}${L.temp} · T<sub>bh</sub> ${tbhStr}${L.temp} · h ${hStr}</div>
+                  <div class="point-sub mono">H = ${pt.H.toFixed(5)} (${Units.hSecToDisp(pt.H).toFixed(1)} ${L.hSec}) · HR ${pt.HR.toFixed(1)}%</div>
                 </div>
                 <button type="button" class="point-del" data-delidx="${i}" title="Eliminar P${i + 1}" aria-label="Eliminar P${i + 1}">×</button>
               </div>
@@ -2481,7 +3024,6 @@
           })
           .join('')}</div>`;
 
-        // Eventos para seleccionar o eliminar punto
         container.querySelectorAll('.point-item').forEach((row) => {
           row.addEventListener('click', (e) => {
             if (e.target.closest('.point-del')) return;
@@ -2490,7 +3032,7 @@
             state.activeState = state.pinnedPoints[idx];
             state.activeOversaturated = false;
             updatePropertiesUI(state.activeState, `Punto fijado P${idx + 1} seleccionado`);
-            renderPinnedPointsUI();
+            renderProcessUI();
             renderDynamicOverlay();
           });
         });
@@ -2503,13 +3045,12 @@
             if (state.selectedPinnedIdx === idx) state.selectedPinnedIdx = -1;
             else if (state.selectedPinnedIdx > idx) state.selectedPinnedIdx--;
             syncDeltaSelectors();
-            renderPinnedPointsUI();
+            renderProcessUI();
             renderDynamicOverlay();
             showToast(`Punto P${idx + 1} eliminado`);
           });
         });
 
-        // Sección de diferencias de proceso si hay 2+ puntos
         if (pts.length >= 2) {
           $('deltaSection').style.display = 'block';
           syncDeltaSelectors();
@@ -2525,17 +3066,14 @@
         const selFrom = $('selDeltaFrom');
         const selTo = $('selDeltaTo');
 
-        // Por defecto apuntar a los últimos dos puntos cuando se agrega uno nuevo
         if (state.deltaFromIdx >= n || state.deltaToIdx >= n || state.deltaFromIdx === state.deltaToIdx) {
           state.deltaFromIdx = n - 2;
           state.deltaToIdx = n - 1;
         }
 
-        const optionsHtml = state.pinnedPoints
-          .map((_, i) => `<option value="${i}">P${i + 1}</option>`)
-          .join('');
-        selFrom.innerHTML = optionsHtml;
-        selTo.innerHTML = optionsHtml;
+        const opts = state.pinnedPoints.map((_, i) => `<option value="${i}">P${i + 1}</option>`).join('');
+        selFrom.innerHTML = opts;
+        selTo.innerHTML = opts;
         selFrom.value = String(state.deltaFromIdx);
         selTo.value = String(state.deltaToIdx);
       }
@@ -2547,18 +3085,22 @@
         const p2 = pts[state.deltaToIdx];
         if (!p1 || !p2) return;
 
-        const dT = p2.T_bs - p1.T_bs;
+        const L = Units.labels();
+        const dT = Units.dtToDisp(p2.T_bs - p1.T_bs);
         const dH = p2.H - p1.H;
-        const dh = p2.h - p1.h;
+        const dHsec = Units.hSecToDisp(dH);
+        const dh = Units.dhToDisp(p2.h - p1.h);
+        const dHR = p2.HR - p1.HR;
 
         $('d_Tbs').textContent = fmtSigned(dT, 2);
         $('d_H').textContent = fmtSigned(dH, 5);
-        $('d_Hg').textContent = `${fmtSigned(dH * 1000, 2)} g/kg`;
+        $('d_Hsec').textContent = `${fmtSigned(dHsec, 2)} ${L.hSec}`;
         $('d_h').textContent = fmtSigned(dh, 2);
+        $('d_HR').textContent = fmtSigned(dHR, 2) + '%';
       }
 
       // =======================================================================
-      // 7. INTERACCIÓN TÁCTIL Y CON RATÓN (POINTER EVENTS)
+      // 7. INTERACCIÓN TÁCTIL Y RATÓN EN EL CANVAS
       // =======================================================================
       function inspectAtClientPos(clientX, clientY) {
         const rect = canvas.getBoundingClientRect();
@@ -2603,20 +3145,20 @@
         }
         state.activeState = state.pinnedPoints[n - 1];
         state.activeOversaturated = false;
+        const L = Units.labels();
         updatePropertiesUI(state.activeState, `Punto P${n} fijado (${sourceLabel})`);
-        renderPinnedPointsUI();
+        renderProcessUI();
         renderDynamicOverlay();
-        showToast(`Punto P${n} fijado (T_bs ${est.T_bs.toFixed(1)} °C, H ${est.H_g.toFixed(2)} g/kg)`);
+        showToast(`P${n} fijado (${Units.tToDisp(est.T_bs).toFixed(1)} ${L.temp}, h ${Units.hToDisp(est.h).toFixed(2)} ${L.enthShort})`);
       }
 
       canvas.addEventListener('pointerdown', (e) => {
-        if (e.button === 2) return; // Clic derecho se maneja aparte
+        if (e.button === 2) return;
         state.isPointerDown = true;
         if (canvas.setPointerCapture) {
           try { canvas.setPointerCapture(e.pointerId); } catch (_err) {}
         }
         const est = inspectAtClientPos(e.clientX, e.clientY);
-        // En escritorio (ratón), clic izquierdo fija el punto directamente
         if (e.pointerType === 'mouse' && est) {
           pinState(est, 'clic en carta');
         }
@@ -2635,40 +3177,84 @@
         if (canvas.releasePointerCapture) {
           try { canvas.releasePointerCapture(e.pointerId); } catch (_err) {}
         }
-        // En pantallas táctiles el punto activo permanece fijado visualmente para leer las 15 propiedades
       });
 
       canvas.addEventListener('pointercancel', () => {
         state.isPointerDown = false;
       });
 
-      // Clic derecho en escritorio: deshacer último punto fijado
       canvas.addEventListener('contextmenu', (e) => {
         e.preventDefault();
         if (state.pinnedPoints.length > 0) {
-          const removedNum = state.pinnedPoints.length;
+          const removed = state.pinnedPoints.length;
           state.pinnedPoints.pop();
           state.selectedPinnedIdx = Math.min(state.selectedPinnedIdx, state.pinnedPoints.length - 1);
           syncDeltaSelectors();
-          renderPinnedPointsUI();
+          renderProcessUI();
           renderDynamicOverlay();
-          showToast(`Se eliminó P${removedNum}`);
+          showToast(`Se eliminó P${removed}`);
         }
       });
 
       // =======================================================================
-      // 8. NAVEGACIÓN DE PESTAÑAS, CHIPS Y CONTROLES DE FORMULARIO
+      // 8. EVENTOS DE CAMBIO DE UNIDADES, PESTAÑAS Y FORMULARIOS
       // =======================================================================
-      function switchTab(tabName, scrollToPanel = false) {
+      function setUnitSystem(targetUnit) {
+        if (state.unitSystem === targetUnit) return;
+
+        // Conservar valores escritos en los inputs de Ingresar y Altitud convirtiéndolos limpiamente
+        const mode = $('selInputMode').value;
+        const prevV1 = parseFloat($('inManV1').value);
+        const prevV2 = parseFloat($('inManV2').value);
+        const prevAlt = parseFloat($('inAltitude').value);
+
+        const prevT1_SI = Number.isFinite(prevV1) ? Units.tToSI(prevV1) : NaN;
+        let prevV2_SI = NaN;
+        if (Number.isFinite(prevV2)) {
+          if (mode === 'tbh') prevV2_SI = Units.tToSI(prevV2);
+          else if (mode === 'enth') prevV2_SI = Units.hToSI(prevV2);
+          else prevV2_SI = prevV2;
+        }
+        const prevAlt_SI = Number.isFinite(prevAlt) ? Units.altToSI(prevAlt) : NaN;
+
+        state.unitSystem = targetUnit;
+
+        // Reescribir inputs en la nueva unidad
+        if (Number.isFinite(prevT1_SI)) $('inManV1').value = Units.tToDisp(prevT1_SI).toFixed(1);
+        if (Number.isFinite(prevV2_SI)) {
+          if (mode === 'tbh') $('inManV2').value = Units.tToDisp(prevV2_SI).toFixed(1);
+          else if (mode === 'enth') $('inManV2').value = Units.hToDisp(prevV2_SI).toFixed(2);
+          else $('inManV2').value = prevV2_SI;
+        }
+        if (Number.isFinite(prevAlt_SI)) {
+          $('inAltitude').value = Math.round(Units.altToDisp(prevAlt_SI));
+        }
+
+        syncUnitLabelsUI();
+        updatePropertiesUI(
+          state.activeOversaturated ? null : state.activeState,
+          state.activeOversaturated ? 'Zona sobresaturada (HR > 100%)' : `Unidades: ${targetUnit === 'IP' ? 'Inglés (IP)' : 'SI'}`,
+          state.activeOversaturated
+        );
+        renderProcessUI();
+        redrawAllChart();
+        showToast(targetUnit === 'IP' ? 'Sistema Inglés activado (°F · BTU/lb · psia)' : 'Sistema SI activado (°C · kJ/kg · kPa)');
+      }
+
+      $('btnUnitSI').addEventListener('click', () => setUnitSystem('SI'));
+      $('btnUnitIP').addEventListener('click', () => setUnitSystem('IP'));
+
+      // Pestañas
+      function switchTab(tabName, scrollMobile = false) {
         document.querySelectorAll('.tab-btn').forEach((btn) => {
-          const isAct = btn.dataset.tab === tabName;
-          btn.classList.toggle('active', isAct);
-          btn.setAttribute('aria-selected', String(isAct));
+          const act = btn.dataset.tab === tabName;
+          btn.classList.toggle('active', act);
+          btn.setAttribute('aria-selected', String(act));
         });
         document.querySelectorAll('.tab-panel').forEach((panel) => {
           panel.classList.toggle('active', panel.id === 'tab-' + tabName);
         });
-        if (scrollToPanel && window.innerWidth < 960) {
+        if (scrollMobile && window.innerWidth < 980) {
           $('sidePanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }
@@ -2677,243 +3263,184 @@
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Chips de isolíneas
-      document.querySelectorAll('.chip-toggle').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          const key = chip.dataset.layer;
-          state.layers[key] = !state.layers[key];
-          chip.classList.toggle('active', state.layers[key]);
-          redrawAllChart();
-        });
-      });
-
-      // Botones de acciones rápidas y barra superior
-      $('qaPinCurrent').addEventListener('click', () => {
+      // Botones rápidos
+      function pinActivePoint() {
         if (state.activeOversaturated || !state.activeState) {
           showToast('Mueve el punto a una zona válida debajo de 100% HR');
           return;
         }
-        pinState(state.activeState, 'cursor');
-      });
-
-      $('qaGoRanges').addEventListener('click', () => switchTab('ranges', true));
-      $('btnTopPressure').addEventListener('click', () => switchTab('ranges', true));
-      $('qaGoManual').addEventListener('click', () => switchTab('points', true));
-
-      function clearAllPoints() {
-        if (state.pinnedPoints.length === 0) {
-          showToast('No hay puntos fijados para limpiar');
-          return;
-        }
-        state.pinnedPoints = [];
-        state.selectedPinnedIdx = -1;
-        renderPinnedPointsUI();
-        renderDynamicOverlay();
-        showToast('Todos los puntos fijados fueron eliminados');
+        pinState(state.activeState, 'punto activo');
       }
 
-      $('qaClearPoints').addEventListener('click', clearAllPoints);
-      $('btnClearPointsTab').addEventListener('click', clearAllPoints);
-      $('btnPinCursorTab').addEventListener('click', () => {
-        if (state.activeOversaturated || !state.activeState) {
-          showToast('Selecciona un punto válido sobre la carta primero');
-          return;
-        }
-        pinState(state.activeState, 'cursor');
+      $('qaPinCurrent').addEventListener('click', pinActivePoint);
+      $('btnPinFromProps').addEventListener('click', pinActivePoint);
+      $('qaGoIngresar').addEventListener('click', () => switchTab('input', true));
+      $('qaGoRanges').addEventListener('click', () => switchTab('ranges', true));
+      $('btnTopPressure').addEventListener('click', () => switchTab('ranges', true));
+      $('qaGoProcess').addEventListener('click', () => switchTab('process', true));
+
+      // Pestaña Ingresar (4 modos, incluido T_bs y h)
+      $('selInputMode').addEventListener('change', () => syncInputModeLabels(true));
+      $('inManV1').addEventListener('input', () => {
+        $('inputErrorBox').classList.remove('visible');
+        updateDynamicInputHint();
+      });
+      $('inManV2').addEventListener('input', () => $('inputErrorBox').classList.remove('visible'));
+
+      // Botón "Leer en carta" (sin fijar permanentemente)
+      $('btnReadOnChart').addEventListener('click', () => {
+        const est = evaluateManualInputs();
+        if (!est) return;
+        state.activeState = est;
+        state.activeOversaturated = false;
+        state.selectedPinnedIdx = -1;
+        const L = Units.labels();
+        updatePropertiesUI(est, `Lectura directa (${Units.tToDisp(est.T_bs).toFixed(1)} ${L.temp}, h ${Units.hToDisp(est.h).toFixed(2)} ${L.enthShort})`);
+        renderProcessUI();
+        renderDynamicOverlay();
+        showToast('Punto ubicado en la carta (sin fijar)');
       });
 
-      // Rangos y Presión
+      // Botón "Fijar punto (P#)"
+      $('btnPinFromInput').addEventListener('click', () => {
+        const est = evaluateManualInputs();
+        if (!est) return;
+        pinState(est, 'ingreso manual');
+      });
+
+      // Pestaña Rangos y Presión
       function applyRangesFromInputs() {
-        const errBox = $('rangeError');
+        const errBox = $('rangeErrorBox');
         errBox.classList.remove('visible');
+        const L = Units.labels();
 
-        const tmin = parseFloat($('inTmin').value);
-        const tmax = parseFloat($('inTmax').value);
-        const hmax = parseFloat($('inHmax').value);
-        const p = parseFloat($('inPressure').value);
+        const tMinDisp = parseFloat($('inTmin').value);
+        const tMaxDisp = parseFloat($('inTmax').value);
+        const hMax = parseFloat($('inHmax').value);
+        const pDisp = parseFloat($('inPressure').value);
 
-        if (![tmin, tmax, hmax, p].every(Number.isFinite)) {
-          errBox.textContent = 'Verifica que todos los campos contengan valores numéricos válidos.';
+        if (![tMinDisp, tMaxDisp, hMax, pDisp].every(Number.isFinite)) {
+          errBox.textContent = 'Verifica que todos los campos contengan números válidos.';
           errBox.classList.add('visible');
           return;
         }
-        if (tmin >= tmax) {
+
+        const tMinC = Units.tToSI(tMinDisp);
+        const tMaxC = Units.tToSI(tMaxDisp);
+        const pKpa = Units.pToSI(pDisp);
+
+        if (tMinC >= tMaxC) {
           errBox.textContent = 'T_mín debe ser estrictamente menor que T_máx.';
           errBox.classList.add('visible');
           return;
         }
-        if (tmin < -80 || tmax > 180) {
-          errBox.textContent = 'El rango térmico válido de Hyland-Wexler es de -80 °C a 180 °C.';
+        if (tMinC < -80 || tMaxC > 180) {
+          errBox.textContent = `Rango térmico permitido: ${Units.tToDisp(-80).toFixed(0)} a ${Units.tToDisp(180).toFixed(0)} ${L.temp}.`;
           errBox.classList.add('visible');
           return;
         }
-        if (hmax < 0.002 || hmax > 2.0) {
-          errBox.textContent = 'H_máx debe estar entre 0.002 y 2.0 kg/kg.';
+        if (hMax < 0.002 || hMax > 2.0) {
+          errBox.textContent = `H_máx debe estar entre 0.002 y 2.0 ${L.hPrim}.`;
           errBox.classList.add('visible');
           return;
         }
-        if (p < 10 || p > 500) {
-          errBox.textContent = 'La presión P debe estar entre 10 kPa y 500 kPa.';
+        if (pKpa < 10 || pKpa > 500) {
+          errBox.textContent = `Presión permitida: ${Units.pToDisp(10).toFixed(1)} a ${Units.pToDisp(500).toFixed(1)} ${L.pres}.`;
           errBox.classList.add('visible');
           return;
         }
 
-        state.T_min = tmin;
-        state.T_max = tmax;
-        state.H_max = hmax;
-        state.P_kpa = p;
-        state.tEb = Psicrometria.T_ebullicion(p);
+        state.T_min = tMinC;
+        state.T_max = tMaxC;
+        state.H_max = hMax;
+        state.P_kpa = pKpa;
+        state.tEb = Psicrometria.T_ebullicion(pKpa);
 
         // Recalcular puntos fijados a la nueva presión conservando (T_bs, H)
         state.pinnedPoints = state.pinnedPoints
-          .map((pt) => Psicrometria.calcularEstado(pt.T_bs, pt.H, p, state.tEb))
+          .map((pt) => Psicrometria.calcularEstado(pt.T_bs, pt.H, pKpa, state.tEb))
           .filter(Boolean);
         state.selectedPinnedIdx = Math.min(state.selectedPinnedIdx, state.pinnedPoints.length - 1);
 
-        // Recalcular punto activo si sigue dentro del rango; si no, centrar uno válido
-        let nextActive = state.activeState
-          ? Psicrometria.calcularEstado(state.activeState.T_bs, state.activeState.H, p, state.tEb)
+        // Recalcular punto activo
+        let nextAct = state.activeState
+          ? Psicrometria.calcularEstado(state.activeState.T_bs, state.activeState.H, pKpa, state.tEb)
           : null;
-        if (!nextActive || nextActive.T_bs < tmin || nextActive.T_bs > tmax || nextActive.H > hmax) {
-          const tMid = 0.5 * (tmin + tmax);
-          const hsMid = Psicrometria.H_sat(tMid, p);
-          const hMid = Math.min(hmax * 0.45, Number.isFinite(hsMid) ? hsMid * 0.5 : hmax * 0.45);
-          nextActive = Psicrometria.calcularEstado(tMid, hMid, p, state.tEb);
+        if (!nextAct || nextAct.T_bs < tMinC || nextAct.T_bs > tMaxC || nextAct.H > hMax) {
+          const tMid = 0.5 * (tMinC + tMaxC);
+          const hsMid = Psicrometria.H_sat(tMid, pKpa);
+          const hMid = Math.min(hMax * 0.45, Number.isFinite(hsMid) ? hsMid * 0.5 : hMax * 0.45);
+          nextAct = Psicrometria.calcularEstado(tMid, hMid, pKpa, state.tEb);
         }
 
-        state.activeState = nextActive;
+        state.activeState = nextAct;
         state.activeOversaturated = false;
 
-        updatePropertiesUI(state.activeState, `Carta actualizada (P = ${p.toFixed(2)} kPa)`);
-        renderPinnedPointsUI();
+        syncUnitLabelsUI();
+        updatePropertiesUI(state.activeState, `Carta actualizada (P = ${Units.pToDisp(pKpa).toFixed(2)} ${L.pres})`);
+        renderProcessUI();
         redrawAllChart();
-        showToast(`Rangos actualizados: ${tmin}–${tmax} °C | P = ${p.toFixed(2)} kPa`);
+        showToast(`Rangos aplicados: ${tMinDisp.toFixed(0)}–${tMaxDisp.toFixed(0)} ${L.temp} | P = ${Units.pToDisp(pKpa).toFixed(2)} ${L.pres}`);
       }
 
       $('btnApplyRanges').addEventListener('click', applyRangesFromInputs);
 
-      // Atajos de rango térmico
-      document.querySelectorAll('[data-trange]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const [tmin, tmax, hmax] = btn.dataset.trange.split(',').map(Number);
-          $('inTmin').value = tmin;
-          $('inTmax').value = tmax;
-          $('inHmax').value = hmax;
-          applyRangesFromInputs();
-        });
-      });
-
-      // Atajos de presión
-      document.querySelectorAll('[data-ppreset]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          $('inPressure').value = btn.dataset.ppreset;
-          applyRangesFromInputs();
-        });
-      });
-
-      // Calculadora barométrica por altitud
-      $('btnCalcAlt').addEventListener('click', () => {
-        const z = parseFloat($('inAltitud').value);
-        if (!Number.isFinite(z) || z < -400 || z > 10000) {
-          $('altPreview').textContent = 'Ingresa una altitud válida entre -400 y 10000 m.';
-          return;
+      // Botón "Rango estándar" (0–50 °C en SI o 20–120 °F en Inglés)
+      $('btnStandardRange').addEventListener('click', () => {
+        if (Units.isIP()) {
+          $('inTmin').value = '20';
+          $('inTmax').value = '120';
+          $('inHmax').value = '0.035';
+        } else {
+          $('inTmin').value = '0';
+          $('inTmax').value = '50';
+          $('inHmax').value = '0.035';
         }
-        const pCalc = Psicrometria.presionPorAltitud(z);
-        $('inPressure').value = pCalc.toFixed(3);
-        $('altPreview').textContent = `A ${z.toFixed(0)} m s.n.m. → P ≈ ${pCalc.toFixed(3)} kPa`;
         applyRangesFromInputs();
       });
 
-      // Ingreso manual de punto
-      $('selManualMode').addEventListener('change', () => {
-        const mode = $('selManualMode').value;
-        const lbl = $('lblManV2');
-        const inp = $('inManV2');
-        if (mode === 'tbh') {
-          lbl.innerHTML = 'T<sub>bh</sub> (°C)';
-          inp.step = '0.1';
-          inp.value = '20.0';
-        } else if (mode === 'hr') {
-          lbl.textContent = 'HR (%)';
-          inp.step = '1';
-          inp.value = '50';
-        } else {
-          lbl.textContent = 'H (kg/kg)';
-          inp.step = '0.0005';
-          inp.value = '0.0120';
-        }
-        $('manualError').classList.remove('visible');
+      // Atajos rápidos de presión
+      document.querySelectorAll('[data-pkpa]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pKpa = parseFloat(btn.dataset.pkpa);
+          $('inPressure').value = Units.pToDisp(pKpa).toFixed(3);
+          applyRangesFromInputs();
+        });
       });
 
-      $('btnPinManual').addEventListener('click', () => {
-        const errBox = $('manualError');
-        errBox.classList.remove('visible');
-
-        const mode = $('selManualMode').value;
-        const v1 = parseFloat($('inManV1').value);
-        const v2 = parseFloat($('inManV2').value);
-
-        if (!Number.isFinite(v1) || !Number.isFinite(v2)) {
-          errBox.textContent = 'Ingresa ambos valores numéricos.';
-          errBox.classList.add('visible');
+      // Calculadora barométrica por altitud (m o ft)
+      $('btnCalcAltitude').addEventListener('click', () => {
+        const L = Units.labels();
+        const zDisp = parseFloat($('inAltitude').value);
+        if (!Number.isFinite(zDisp)) {
+          $('altResultText').textContent = `Ingresa una altitud numérica en ${L.alt}.`;
           return;
         }
-
-        const T_bs = v1;
-        let H = NaN;
-
-        if (mode === 'tbh') {
-          if (v2 > T_bs) {
-            errBox.textContent = 'Físicamente T_bh no puede ser mayor que T_bs.';
-            errBox.classList.add('visible');
-            return;
-          }
-          H = Psicrometria.H_desde_Tbs_Tbh(T_bs, v2, state.P_kpa);
-          if (!Number.isFinite(H) || H < 0) {
-            errBox.textContent = 'Esa combinación (T_bs, T_bh) resulta en H < 0 a la presión actual.';
-            errBox.classList.add('visible');
-            return;
-          }
-        } else if (mode === 'hr') {
-          if (v2 < 0 || v2 > 100) {
-            errBox.textContent = 'La humedad relativa (HR) debe estar entre 0 % y 100 %.';
-            errBox.classList.add('visible');
-            return;
-          }
-          const Pv = (v2 / 100.0) * Psicrometria.P_sat(T_bs);
-          if (Pv >= 0.995 * state.P_kpa) {
-            errBox.textContent = 'La presión de vapor supera la presión total del sistema.';
-            errBox.classList.add('visible');
-            return;
-          }
-          H = Psicrometria.H_desde_Pv(Pv, state.P_kpa);
-        } else {
-          if (v2 < 0) {
-            errBox.textContent = 'La humedad absoluta H no puede ser negativa.';
-            errBox.classList.add('visible');
-            return;
-          }
-          H = v2;
-        }
-
-        const est = Psicrometria.calcularEstado(T_bs, H, state.P_kpa, state.tEb);
-        if (!est) {
-          errBox.textContent = 'El punto cae en la zona sobresaturada (HR > 100%) a esta presión.';
-          errBox.classList.add('visible');
+        const zM = Units.altToSI(zDisp);
+        if (zM < -500 || zM > 11000) {
+          $('altResultText').textContent = `Rango ISA válido: ${Units.altToDisp(-500).toFixed(0)} a ${Units.altToDisp(11000).toFixed(0)} ${L.alt}.`;
           return;
         }
-
-        // Auto-expandir si el punto ingresado queda fuera del marco visible actual
-        let expanded = false;
-        if (T_bs < state.T_min) { state.T_min = Math.floor(T_bs - 5); $('inTmin').value = state.T_min; expanded = true; }
-        if (T_bs > state.T_max) { state.T_max = Math.ceil(T_bs + 5); $('inTmax').value = state.T_max; expanded = true; }
-        if (est.H > state.H_max) { state.H_max = Number((est.H * 1.2).toFixed(3)); $('inHmax').value = state.H_max; expanded = true; }
-        if (expanded) renderStaticChart();
-
-        pinState(est, 'manual');
+        const pKpa = Psicrometria.presionPorAltitud(zM);
+        const pDisp = Units.pToDisp(pKpa);
+        $('inPressure').value = pDisp.toFixed(3);
+        $('altResultText').textContent = `Z = ${zDisp.toFixed(0)} ${L.alt} → P ≈ ${pDisp.toFixed(3)} ${L.pres}`;
+        applyRangesFromInputs();
       });
 
-      // Selectores de par de puntos para Delta de Proceso
+      // Checkboxes de isolíneas
+      function bindLayerCheckbox(id, key) {
+        $(id).addEventListener('change', (e) => {
+          state.layers[key] = e.target.checked;
+          redrawAllChart();
+        });
+      }
+      bindLayerCheckbox('chkLayerHR', 'hr');
+      bindLayerCheckbox('chkLayerTbh', 'tbh');
+      bindLayerCheckbox('chkLayerEnth', 'enth');
+      bindLayerCheckbox('chkLayerVh', 'vh');
+
+      // Pestaña Proceso: selectores, limpiar y copiar tabla
       $('selDeltaFrom').addEventListener('change', (e) => {
         state.deltaFromIdx = Number(e.target.value);
         updateDeltaCard();
@@ -2924,68 +3451,72 @@
         updateDeltaCard();
       });
 
-      // Copiar tabla resumen de puntos fijados al portapapeles (compatible con iFrames)
-      $('btnCopyPoints').addEventListener('click', () => {
+      $('btnClearAllPoints').addEventListener('click', () => {
         if (state.pinnedPoints.length === 0) {
-          showToast('Fija al menos un punto antes de copiar');
+          showToast('No hay puntos fijados para limpiar');
+          return;
+        }
+        state.pinnedPoints = [];
+        state.selectedPinnedIdx = -1;
+        renderProcessUI();
+        renderDynamicOverlay();
+        showToast('Se limpiaron todos los puntos fijados');
+      });
+
+      // Copiar tabla en las unidades activas (compatible con iFrames vía execCommand)
+      $('btnCopyTable').addEventListener('click', () => {
+        if (state.pinnedPoints.length === 0) {
+          showToast('Fija al menos un punto antes de copiar la tabla');
           return;
         }
         try {
-          const header = `Carta Psicrométrica (P = ${state.P_kpa.toFixed(3)} kPa)\nPunto\tT_bs (°C)\tT_bh (°C)\tT_pr (°C)\tH (kg/kg)\tH (g/kg)\tHR (%)\th (kJ/kg)\tv_H (m³/kg)\trho_as (kg/m³)`;
+          const L = Units.labels();
+          const sysName = Units.isIP() ? 'Inglés (IP)' : 'SI';
+          const pStr = `${Units.pToDisp(state.P_kpa).toFixed(3)} ${L.pres}`;
+          const header = [
+            `Carta Psicrométrica (${sysName} | P = ${pStr})`,
+            `Punto\tT_bs (${L.temp})\tT_bh (${L.temp})\tT_pr (${L.temp})\tH (${L.hPrim})\tH (${L.hSec})\tHR (%)\tmu (%)\tPv (${L.pres})\tPsat (${L.pres})\ty_w\th (${L.enth})\tv_H (${L.vH})\trho_as (${L.rho})\trho_ah (${L.rho})\tc_s (${L.cs})`,
+          ];
           const rows = state.pinnedPoints.map((pt, i) => [
             `P${i + 1}`,
-            fmtNum(pt.T_bs, 2),
-            fmtNum(pt.T_bh, 2),
-            fmtNum(pt.T_pr, 2),
-            fmtNum(pt.H, 5),
-            fmtNum(pt.H_g, 2),
-            fmtNum(pt.HR, 2),
-            fmtNum(pt.h, 2),
-            fmtNum(pt.v_H, 4),
-            fmtNum(pt.rho_as, 4),
+            fmt(Units.tToDisp(pt.T_bs), 2),
+            fmt(Units.tToDisp(pt.T_bh), 2),
+            fmt(Units.tToDisp(pt.T_pr), 2),
+            fmt(pt.H, 5),
+            fmt(Units.hSecToDisp(pt.H), 2),
+            fmt(pt.HR, 2),
+            fmt(pt.mu, 2),
+            fmt(Units.pToDisp(pt.Pv), 4),
+            fmt(Units.pToDisp(pt.P_sat), 4),
+            fmt(pt.y_w, 5),
+            fmt(Units.hToDisp(pt.h), 2),
+            fmt(Units.vHToDisp(pt.v_H), 4),
+            fmt(Units.rhoAsToDisp(pt), 4),
+            fmt(Units.rhoAhToDisp(pt), 4),
+            fmt(Units.csToDisp(pt.c_s), 4),
           ].join('\t'));
 
           const ta = document.createElement('textarea');
-          ta.value = [header, ...rows].join('\n');
+          ta.value = [...header, ...rows].join('\n');
           ta.style.position = 'fixed';
           ta.style.opacity = '0';
           document.body.appendChild(ta);
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          showToast('Tabla de puntos copiada (lista para Excel/Word)');
+          showToast(`Tabla copiada en unidades ${sysName} (lista para Excel/Word)`);
         } catch (_err) {
-          showToast('No se pudo copiar al portapapeles');
+          showToast('No se pudo copiar la tabla al portapapeles');
         }
-      });
-
-      // Botón Instalar App / Modal PWA
-      $('btnInstallApp').addEventListener('click', async () => {
-        if (deferredInstallPrompt) {
-          try {
-            deferredInstallPrompt.prompt();
-            await deferredInstallPrompt.userChoice;
-            deferredInstallPrompt = null;
-            return;
-          } catch (_err) {}
-        }
-        $('installModal').classList.add('open');
-      });
-
-      $('btnCloseModal').addEventListener('click', () => $('installModal').classList.remove('open'));
-      $('installModal').addEventListener('click', (e) => {
-        if (e.target === $('installModal')) $('installModal').classList.remove('open');
       });
 
       // =======================================================================
-      // 9. OBSERVADOR DE TAMAÑO / ORIENTACIÓN Y ARRANQUE INICIAL
+      // 9. REDIBUJADO ADAPTATIVO (RESIZE / ORIENTACIÓN) Y ARRANQUE INICIAL
       // =======================================================================
       let resizeRaf = null;
       function scheduleRedraw() {
         if (resizeRaf) cancelAnimationFrame(resizeRaf);
-        resizeRaf = requestAnimationFrame(() => {
-          redrawAllChart();
-        });
+        resizeRaf = requestAnimationFrame(() => redrawAllChart());
       }
 
       if (typeof ResizeObserver !== 'undefined') {
@@ -2994,21 +3525,23 @@
       } else {
         window.addEventListener('resize', scheduleRedraw);
       }
-
       window.addEventListener('orientationchange', () => setTimeout(scheduleRedraw, 120));
 
-      // Render inicial
-      updatePropertiesUI(state.activeState, 'Punto inicial de referencia (25 °C, 50% HR)');
-      renderPinnedPointsUI();
+      // Inicialización completa
+      syncUnitLabelsUI();
+      updatePropertiesUI(state.activeState, 'Punto de referencia (25 °C / 77 °F, 50% HR)');
+      renderProcessUI();
       redrawAllChart();
     })();
   </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js');
-    });
-  }
-</script>
+
+  <!-- Registro del Service Worker para funcionamiento 100% offline en GitHub Pages -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
